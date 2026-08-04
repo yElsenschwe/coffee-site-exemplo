@@ -1911,11 +1911,11 @@
 
         // ALTERE O CAMINHO DO SEU MODELO AQUI:
         // Se estiver na mesma pasta do HTML:
-        // loader.load('./anime+character+3d+model.glb', ...)
+        // loader.load('./Untitled.glb', ...)
         // Se estiver em uma pasta assets:
-        // loader.load('./assets/anime+character+3d+model.glb', ...)
+        // loader.load('./assets/Untitled.glb', ...)
         loader.load(
-            './anime+character+3d+model.glb',
+            './Untitled.glb',
             function(gltf) {
 
                 const model = gltf.scene;
@@ -1971,7 +1971,7 @@
                 container.innerHTML = `
                     <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
                         ⚠️ Modelo 3D não encontrado.<br>
-                        Coloque o arquivo <strong>anime+character+3d+model.glb</strong><br>
+                        Coloque o arquivo <strong>Untitled.glb</strong><br>
                         na mesma pasta do HTML.
                     </div>
                 `;
