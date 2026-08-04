@@ -94,7 +94,6 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
-            transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
         }
 
         body {
@@ -134,6 +133,7 @@
             z-index: 10;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
         }
 
         .logo-group {
@@ -171,7 +171,7 @@
 
         .nav-links li {
             cursor: pointer;
-            transition: var(--transition);
+            transition: color var(--transition);
         }
 
         .nav-links li:hover {
@@ -185,6 +185,12 @@
             border-radius: var(--radius-full);
             font-weight: 500;
             font-size: 14px;
+            transition: background-color var(--transition), box-shadow var(--transition);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-hover);
+            box-shadow: var(--shadow-accent);
         }
 
         .control-group {
@@ -201,6 +207,7 @@
             padding: 4px 8px;
             display: flex;
             gap: 4px;
+            transition: border-color var(--transition), background-color var(--transition);
         }
         .lang-btn {
             background: transparent;
@@ -211,7 +218,7 @@
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transition);
+            transition: background-color var(--transition), color var(--transition);
         }
         .lang-btn:hover {
             color: var(--text-primary);
@@ -234,7 +241,7 @@
             justify-content: center;
             cursor: pointer;
             font-size: 16px;
-            transition: var(--transition);
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition);
         }
         .theme-toggle:hover {
             background: var(--surface-hover);
@@ -374,13 +381,14 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: var(--transition);
+            transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
         }
 
         .btn-primary:hover {
             background-color: var(--accent-hover);
             border-color: var(--accent-hover);
             box-shadow: var(--shadow-accent);
+            transform: scale(1.02);
         }
 
         .btn-outline {
@@ -392,7 +400,7 @@
             font-weight: 500;
             border: 1px solid var(--border);
             backdrop-filter: blur(5px);
-            transition: var(--transition);
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition);
         }
 
         .btn-outline:hover {
@@ -504,7 +512,7 @@
             padding: 35px 30px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            transition: var(--transition);
+            transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), background-color var(--transition);
             position: relative;
         }
 
@@ -547,6 +555,7 @@
             display: flex;
             align-items: center;
             gap: 5px;
+            transition: color var(--transition);
         }
 
         .service-link:hover {
@@ -603,7 +612,11 @@
             border-radius: var(--radius-md);
             background: var(--surface);
             border: 1px solid var(--border);
-            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+            background-color: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .card img {
@@ -612,6 +625,15 @@
             display: block;
             object-fit: cover;
             transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card-placeholder {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
         }
 
         .showcase-card:hover .card {
@@ -839,7 +861,7 @@
             padding: 30px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            transition: var(--transition);
+            transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
         }
         .step-item:hover {
             border-color: var(--border-accent);
@@ -916,7 +938,7 @@
             padding: 20px 25px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            transition: var(--transition);
+            transition: border-color var(--transition);
         }
         .faq-item:hover {
             border-color: var(--border-accent);
@@ -1028,7 +1050,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 20px;
-            transition: var(--transition);
+            transition: border-color var(--transition), background-color var(--transition);
         }
         .contact-item:hover {
             border-color: var(--border-accent);
@@ -1346,7 +1368,7 @@
 
             <div class="hero-image-wrapper">
                 <div class="hero-circle"></div>
-                <!-- Container do Modelo 3D GLB -->
+                <!-- Container do Modelo 3D GLB - Carregado com Lazy Loading -->
                 <div id="hero-model"></div>
             </div>
 
@@ -1416,7 +1438,7 @@
                 <!-- 1. Casamentos & Eventos -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/casamento-site-exemplo/', '_blank')" aria-label="Visualizar Casamentos & Eventos">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Casamentos e Eventos" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1436,7 +1458,7 @@
                 <!-- 2. Moda e Vestuário -->
                 <div class="showcase-card" onclick="window.open('https://roupas-ateller.vercel.app/', '_blank')" aria-label="Visualizar Moda e Vestuário">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Moda e Vestuário" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1456,7 +1478,7 @@
                 <!-- 3. Alimentação e Docerias -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/donuts-site-exemplo/', '_blank')" aria-label="Visualizar Alimentação e Docerias">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80" alt="Alimentação e Docerias" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1476,7 +1498,7 @@
                 <!-- 4. Saúde e Bem-Estar -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/projeto-drbruno/', '_blank')" aria-label="Visualizar Saúde e Bem-Estar">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Saúde e Bem-Estar" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1496,7 +1518,7 @@
                 <!-- 5. E-commerce Kushi -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/ecommerce-kushi/', '_blank')" aria-label="Visualizar E-commerce de Moda">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="E-commerce de Moda" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1516,7 +1538,7 @@
                 <!-- 6. Imobiliárias e Corretores -->
                 <div class="showcase-card" onclick="window.open('https://sistema-web-imobiliaria.vercel.app/', '_blank')" aria-label="Visualizar Imobiliárias">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Imobiliárias e Corretores" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1536,7 +1558,7 @@
                 <!-- 7. Chilliz - Sorvetes Artesanais -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/sorvete-site-exemplo/', '_blank')" aria-label="Visualizar Chilliz Sorvetes">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=900&q=80" alt="Chilliz Sorvetes" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1556,7 +1578,7 @@
                 <!-- 8. Yoga e Qualidade de Vida -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/yoga-site-exemplo/', '_blank')" aria-label="Visualizar Yoga">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Yoga" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1576,7 +1598,7 @@
                 <!-- 9. Virtz - Moda Streetwear -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/virtz-site-exemplo/', '_blank')" aria-label="Visualizar Virtz">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1529139574466-a302dad2a434?auto=format&fit=crop&w=900&q=80" alt="Virtz Streetwear" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1596,7 +1618,7 @@
                 <!-- 10. Barbearias e Salões -->
                 <div class="showcase-card" onclick="window.open('https://agendamento-de-barbearia-virid.vercel.app/', '_blank')" aria-label="Visualizar Barbearias">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" alt="Barbearias" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1616,7 +1638,7 @@
                 <!-- 11. Avora Mart - E-commerce Premium -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/fruit-site-exemplo/', '_blank')" aria-label="Visualizar Avora Mart">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=900&q=80" alt="Avora Mart" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1636,7 +1658,7 @@
                 <!-- 12. MUSE Hair Atelier -->
                 <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/muse-site-exemplo/', '_blank')" aria-label="Visualizar MUSE Hair">
                     <div class="card">
-                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="MUSE Hair Atelier" loading="lazy">
+                        <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
                             <div class="overlay-content">
                                 <div class="overlay-header">
@@ -1853,7 +1875,7 @@
     </footer>
 
     <!-- =========================================================
-       THREE.JS - MODELO 3D GLB COM ANIMAÇÃO
+       THREE.JS - MODELO 3D GLB COM LAZY LOADING
        ========================================================= -->
     <script type="importmap">
         {
@@ -1865,125 +1887,121 @@
     </script>
 
     <script type="module">
-        import * as THREE from 'three';
-        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        // =========================================================
+        // LAZY LOADING DO THREE.JS - Carrega apenas quando a Hero entra na tela
+        // =========================================================
+        const heroModelContainer = document.getElementById('hero-model');
+        
+        // Função para carregar o Three.js e o modelo
+        async function loadThreeJs() {
+            // Importa o Three.js e o GLTFLoader dinamicamente
+            const THREE = await import('three');
+            const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 
-        // Pega o container do modelo
-        const container = document.getElementById('hero-model');
+            // Cena
+            const scene = new THREE.Scene();
 
-        // Cena
-        const scene = new THREE.Scene();
+            // Câmera - posicionada mais perto e com leveza
+            const camera = new THREE.PerspectiveCamera(
+                45,
+                heroModelContainer.clientWidth / heroModelContainer.clientHeight,
+                0.1,
+                1000
+            );
+            camera.position.set(0, 1, 3);
+            camera.lookAt(0, 0, 0);
 
-        // Câmera - posicionada mais perto e com leveza
-        const camera = new THREE.PerspectiveCamera(
-            45,
-            container.clientWidth / container.clientHeight,
-            0.1,
-            1000
-        );
-        camera.position.set(0, 1, 3);
-        camera.lookAt(0, 0, 0);
+            // Renderer - ANTIALIAS DESATIVADO para melhor performance
+            const renderer = new THREE.WebGLRenderer({
+                alpha: true,
+                antialias: false // ← DESATIVADO para melhor performance
+            });
 
-        // Renderer
-        const renderer = new THREE.WebGLRenderer({
-            alpha: true,
-            antialias: true
-        });
+            renderer.setSize(
+                heroModelContainer.clientWidth,
+                heroModelContainer.clientHeight
+            );
+            // PixelRatio reduzido para melhor performance
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-        renderer.setSize(
-            container.clientWidth,
-            container.clientHeight
-        );
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            heroModelContainer.appendChild(renderer.domElement);
 
-        container.appendChild(renderer.domElement);
+            // Luzes
+            const ambient = new THREE.AmbientLight(0xffffff, 2);
+            scene.add(ambient);
 
-        // Luzes
-        const ambient = new THREE.AmbientLight(0xffffff, 2);
-        scene.add(ambient);
+            const directional = new THREE.DirectionalLight(0xffffff, 3);
+            directional.position.set(5, 5, 5);
+            scene.add(directional);
 
-        const directional = new THREE.DirectionalLight(0xffffff, 3);
-        directional.position.set(5, 5, 5);
-        scene.add(directional);
+            // Carregar modelo GLB com animações
+            const loader = new GLTFLoader();
 
-        // Carregar modelo GLB com animações
-        const loader = new GLTFLoader();
+            loader.load(
+                './anime+character+3d+model.glb',
+                function(gltf) {
+                    const model = gltf.scene;
+                    model.scale.set(5, 5, 5);
+                    model.position.set(0, -4, 0);
+                    scene.add(model);
 
-        // ALTERE O CAMINHO DO SEU MODELO AQUI:
-        // Se estiver na mesma pasta do HTML:
-        // loader.load('./anime+character+3d+model.glb', ...)
-        // Se estiver em uma pasta assets:
-        // loader.load('./assets/anime+character+3d+model.glb', ...)
-        loader.load(
-            './anime+character+3d+model.glb',
-            function(gltf) {
-
-                const model = gltf.scene;
-
-                // Ajuste de escala e posição - personagem maior e bem posicionado
-                model.scale.set(5, 5, 5);
-                model.position.set(0, -4, 0);
-
-                scene.add(model);
-
-                // =====================================================
-                // CONFIGURAÇÃO DAS ANIMAÇÕES DO MODELO
-                // =====================================================
-
-                // Criar o mixer para controlar as animações
-                const mixer = new THREE.AnimationMixer(model);
-
-                // Verificar se o modelo tem animações embutidas
-                if (gltf.animations.length > 0) {
-                    // Toca a primeira animação do modelo
-                    const action = mixer.clipAction(gltf.animations[0]);
-                    action.play();
-                    
-                    // Se tiver mais de uma animação, você pode acessar pelos índices:
-                    // gltf.animations[0] - primeira animação
-                    // gltf.animations[1] - segunda animação
-                    // etc.
-                }
-
-                // Criar um relógio para controlar o tempo
-                const clock = new THREE.Clock();
-
-                function animate() {
-                    requestAnimationFrame(animate);
-
-                    // Atualiza o tempo delta para as animações
-                    const delta = clock.getDelta();
-
-                    // Atualiza o mixer se ele existir
-                    if (mixer) {
-                        mixer.update(delta);
+                    const mixer = new THREE.AnimationMixer(model);
+                    if (gltf.animations.length > 0) {
+                        const action = mixer.clipAction(gltf.animations[0]);
+                        action.play();
                     }
 
-                    renderer.render(scene, camera);
+                    const clock = new THREE.Clock();
+
+                    function animate() {
+                        requestAnimationFrame(animate);
+                        const delta = clock.getDelta();
+                        if (mixer) {
+                            mixer.update(delta);
+                        }
+                        renderer.render(scene, camera);
+                    }
+
+                    animate();
+                },
+                undefined,
+                function(error) {
+                    console.error('Erro ao carregar o modelo 3D:', error);
+                    heroModelContainer.innerHTML = `
+                        <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
+                            ⚠️ Modelo 3D não encontrado.<br>
+                            Coloque o arquivo <strong>anime+character+3d+model.glb</strong><br>
+                            na mesma pasta do HTML.
+                        </div>
+                    `;
                 }
+            );
 
-                animate();
-            },
-            undefined,
-            function(error) {
-                console.error('Erro ao carregar o modelo 3D:', error);
-                // Fallback: exibe uma mensagem amigável no container
-                container.innerHTML = `
-                    <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
-                        ⚠️ Modelo 3D não encontrado.<br>
-                        Coloque o arquivo <strong>anime+character+3d+model.glb</strong><br>
-                        na mesma pasta do HTML.
-                    </div>
-                `;
-            }
-        );
+            // Ajustar ao redimensionar
+            window.addEventListener('resize', () => {
+                camera.aspect = heroModelContainer.clientWidth / heroModelContainer.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(heroModelContainer.clientWidth, heroModelContainer.clientHeight);
+            });
+        }
 
-        // Ajustar ao redimensionar
-        window.addEventListener('resize', () => {
-            camera.aspect = container.clientWidth / container.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(container.clientWidth, container.clientHeight);
+        // =========================================================
+        // INTERSECTION OBSERVER - Carrega o Three.js quando a Hero aparece
+        // =========================================================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Carrega o Three.js apenas quando o elemento entra na tela
+                    loadThreeJs();
+                    // Para de observar após carregar
+                    observer.disconnect();
+                }
+            });
+        }, {
+            rootMargin: '200px' // Começa a carregar um pouco antes de entrar na tela
         });
+
+        observer.observe(heroModelContainer);
     </script>
 
     <!-- =========================================================
