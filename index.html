@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PabloG.Dev - Soluções Digitais</title>
+
+    <!-- Fonte Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           THEME TOKENS - PabloG.Dev
+           ========================================================= */
+
+        /* DARK (PADRÃO) */
+        :root {
+            --bg-primary: #03153a;
+            --bg-secondary: #071c4d;
+            --bg-tertiary: #0b255f;
+
+            --surface: #10295f;
+            --surface-hover: #14336d;
+            --surface-glass: rgba(255, 255, 255, .05);
+
+            --accent: #f3c316;
+            --accent-hover: #ffd43b;
+            --accent-soft: rgba(243, 195, 22, .14);
+            --accent-text: #03153a;
+
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, .78);
+            --text-muted: rgba(255, 255, 255, .56);
+            --text-disabled: rgba(255, 255, 255, .35);
+
+            --border: rgba(255, 255, 255, .12);
+            --border-hover: rgba(255, 255, 255, .2);
+            --border-accent: rgba(243, 195, 22, .35);
+
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, .10);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, .18);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, .30);
+            --shadow-accent: 0 12px 30px rgba(243, 195, 22, .18);
+
+            --overlay: rgba(0, 12, 36, .35);
+
+            --container: 1180px;
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 26px;
+            --radius-full: 999px;
+            --transition: .25s ease;
+        }
+
+        /* LIGHT */
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #eef4fb;
+
+            --surface: #ffffff;
+            --surface-hover: #f3f6fb;
+            --surface-glass: rgba(15, 23, 42, .04);
+
+            --accent: #f3c316;
+            --accent-hover: #ffd43b;
+            --accent-soft: rgba(243, 195, 22, .12);
+            --accent-text: #03153a;
+
+            --text-primary: #08111f;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-disabled: #94a3b8;
+
+            --border: #dbe4ef;
+            --border-hover: #cbd5e1;
+            --border-accent: rgba(243, 195, 22, .30);
+
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, .04);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, .08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, .12);
+            --shadow-accent: 0 12px 30px rgba(243, 195, 22, .15);
+
+            --overlay: rgba(255, 255, 255, .18);
+        }
+
+        /* =========================================================
+           RESET & BASE STYLES
+           ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================================
+           NAVBAR & MULTILANGUAGE
+           ========================================================= */
+        .navbar {
+            background-color: var(--surface);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--radius-full);
+            margin: 25px auto;
+            max-width: var(--container);
+            position: relative;
+            z-index: 10;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--accent);
+            color: var(--accent-text);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            align-items: center;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-links li:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 4px 8px;
+            display: flex;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .lang-btn:hover {
+            color: var(--text-primary);
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--accent-text);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+        }
+
+        /* =========================================================
+           HERO SECTION
+           ========================================================= */
+        .hero {
+            padding: 40px 20px 100px;
+            display: grid;
+            grid-template-columns: 1fr 1.8fr 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-left p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 250px;
+            border-left: 3px solid var(--border);
+            padding-left: 15px;
+        }
+
+        .hero-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-tag-container {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .hero-tag {
+            background: var(--surface);
+            color: var(--text-secondary);
+            padding: 4px 16px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 400;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-tag-container::before {
+            content: '⚡';
+            position: absolute;
+            top: -12px;
+            right: -20px;
+            color: var(--accent);
+            font-size: 20px;
+            transform: rotate(15deg);
+        }
+
+        .hero-title {
+            font-size: 42px;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-title::before {
+            content: ' //// ';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            color: var(--accent);
+            font-weight: 300;
+            font-size: 30px;
+            transform: rotate(-30deg);
+            opacity: 0.6;
+            letter-spacing: -5px;
+        }
+
+        /* HERO IMAGE WRAPPER - Modelo 3D */
+        .hero-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .hero-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            bottom: 0;
+            z-index: 0;
+        }
+
+        /* Container do modelo 3D */
+        #hero-model {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 400px;
+        }
+
+        #hero-model canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            z-index: 2;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            padding: 12px 28px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            box-shadow: var(--shadow-accent);
+        }
+
+        .btn-outline {
+            background: var(--surface-glass);
+            color: var(--text-secondary);
+            padding: 12px 28px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface);
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-left: 20px;
+            text-align: center;
+        }
+
+        .hero-right .icon-box {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .hero-right h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: var(--accent);
+        }
+
+        .hero-right p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* =========================================================
+           SERVICES SECTION
+           ========================================================= */
+        .services-section {
+            background-color: var(--bg-secondary);
+            padding: 80px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .services-section::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.06) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .services-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 50px;
+        }
+
+        .services-title h3 {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .services-title h2 {
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .services-description {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 500px;
+            text-align: right;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: var(--surface);
+            padding: 35px 30px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            background: var(--surface-hover);
+        }
+
+        .service-icon-box {
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent-soft);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 22px;
+        }
+
+        .service-card h4 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .service-link {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .service-link:hover {
+            color: var(--accent);
+        }
+
+        /* =========================================================
+           SHOWCASE / PORTFÓLIO DE EXEMPLOS
+           ========================================================= */
+        .showcase-section {
+            background-color: var(--bg-primary);
+            padding: 90px 0;
+            position: relative;
+        }
+
+        .showcase-section .container {
+            max-width: var(--container);
+        }
+
+        .showcase-header {
+            margin-bottom: 50px;
+        }
+        .showcase-header h3 {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .showcase-header h2 {
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .showcase-card {
+            width: 100%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            position: relative;
+            display: block;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 900 / 560;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .showcase-card:hover .card {
+            border-color: var(--border-accent);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .showcase-card:hover .card img {
+            transform: scale(1.02);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(5, 12, 30, 0.70), rgba(5, 12, 30, 0.82));
+            backdrop-filter: blur(10px) brightness(0.55);
+            -webkit-backdrop-filter: blur(10px) brightness(0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 30px;
+        }
+
+        .showcase-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .overlay-content {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition-delay: 0.05s;
+        }
+
+        .showcase-card:hover .overlay-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .overlay-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .overlay-icon {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        .overlay-category {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .overlay-title {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay-description {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 4px 0 12px 0;
+            max-width: 300px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--accent);
+            color: var(--accent-text);
+            padding: 12px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.95rem;
+            width: fit-content;
+            margin-top: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-accent);
+        }
+
+        .card-link:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+            box-shadow: 0 8px 40px rgba(243, 195, 22, 0.4);
+        }
+
+        .card-link svg {
+            transition: transform 0.3s ease;
+        }
+
+        .card-link:hover svg {
+            transform: translateX(4px) scale(1.1);
+        }
+
+        /* =========================================================
+           ABOUT SECTION
+           ========================================================= */
+        .about-section {
+            background-color: var(--bg-primary);
+            padding: 90px 20px;
+        }
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-left h3 {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .about-left h2 {
+            font-size: 34px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .about-left p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .about-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .about-tags span {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 15px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .about-right {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .about-right h3 {
+            color: var(--accent);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .about-right p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           PROCESS SECTION
+           ========================================================= */
+        .process-section {
+            background-color: var(--bg-primary);
+            padding: 90px 20px;
+        }
+        .process-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .process-left h3 {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .process-left h2 {
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .process-right {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 450px;
+            text-align: right;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .step-item:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .step-item .step-num {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .step-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* =========================================================
+           FAQ SECTION
+           ========================================================= */
+        .faq-section {
+            background-color: var(--bg-secondary);
+            padding: 80px 20px 100px;
+        }
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+        .faq-header h3 {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .faq-header h2 {
+            font-size: 34px;
+            font-weight: 600;
+        }
+        .faq-tags {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .faq-item {
+            background-color: var(--surface);
+            padding: 20px 25px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            border-color: var(--border-accent);
+        }
+        .faq-item .faq-num {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .faq-item h4 {
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        .faq-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .faq-cta p {
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           STATS BANNER
+           ========================================================= */
+        .stats-container {
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 80px auto;
+            border: 1px solid var(--border);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 30px;
+            border-right: 1px solid var(--border);
+            flex: 1;
+            justify-content: center;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            background: var(--surface-glass);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-text h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* =========================================================
+           FOOTER / CONTATO
+           ========================================================= */
+        footer {
+            background: var(--bg-primary);
+            padding: 60px 20px 20px;
+            border-top: 1px solid var(--border);
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+        .footer-left h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        .footer-left p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .footer-right h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .contact-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: var(--transition);
+        }
+        .contact-item:hover {
+            border-color: var(--border-accent);
+            background: var(--surface-hover);
+        }
+        .contact-item span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .contact-item h5 {
+            font-size: 14px;
+            margin: 5px 0;
+            color: var(--text-primary);
+        }
+        .contact-item a {
+            font-size: 13px;
+            color: var(--accent);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           RESPONSIVIDADE
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                padding: 40px 20px 60px;
+            }
+            .hero-left {
+                display: none;
+            }
+            .hero-right {
+                align-items: flex-start;
+                padding-left: 0;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-tags {
+                justify-content: center;
+            }
+
+            .showcase-grid {
+                gap: 24px;
+            }
+            .overlay-title {
+                font-size: 1.3rem;
+            }
+            .overlay-description {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+                border-radius: var(--radius-lg);
+                margin: 15px auto;
+                width: 90%;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+                font-size: 13px;
+            }
+            .control-group {
+                flex-direction: row;
+                gap: 10px;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-right {
+                display: none;
+            }
+            .hero-title {
+                font-size: 32px;
+            }
+            .hero-title::before {
+                display: none;
+            }
+            .hero-tag-container::before {
+                display: none;
+            }
+            .hero-image-wrapper {
+                max-width: 280px;
+                height: 280px;
+            }
+            .hero-circle {
+                width: 220px;
+                height: 220px;
+            }
+            #hero-model {
+                height: 300px;
+            }
+            .services-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .services-description {
+                text-align: left;
+                max-width: 100%;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .process-right {
+                text-align: left;
+                max-width: 100%;
+            }
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            .faq-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-container {
+                flex-direction: column;
+                gap: 30px;
+                padding: 40px 20px;
+            }
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .showcase-section {
+                padding: 40px 0;
+            }
+            .showcase-grid {
+                gap: 18px;
+            }
+            .card-link {
+                padding: 10px 24px;
+                font-size: 0.85rem;
+            }
+            .overlay-title {
+                font-size: 1.1rem;
+            }
+            .overlay-description {
+                font-size: 0.8rem;
+            }
+            .card-overlay {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .showcase-section {
+                padding: 30px 0;
+            }
+            .showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .card-link {
+                padding: 10px 24px;
+                font-size: 0.85rem;
+                gap: 8px;
+            }
+            .overlay-title {
+                font-size: 1.2rem;
+            }
+            .overlay-description {
+                font-size: 0.85rem;
+            }
+            .card-overlay {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 26px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 250px;
+            }
+            .btn-primary,
+            .btn-outline {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .showcase-section {
+                padding: 20px 0;
+            }
+            .showcase-grid {
+                gap: 16px;
+                max-width: 400px;
+            }
+            .card {
+                border-radius: var(--radius-sm);
+            }
+            .card-link {
+                padding: 8px 20px;
+                font-size: 0.8rem;
+                gap: 6px;
+            }
+            .overlay-title {
+                font-size: 1rem;
+            }
+            .overlay-description {
+                font-size: 0.8rem;
+            }
+            .overlay-category {
+                font-size: 0.65rem;
+            }
+            .overlay-icon {
+                font-size: 18px;
+            }
+            .card-overlay {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+       NAVBAR
+       ========================================================= -->
+    <nav class="navbar">
+        <div class="logo-group">
+            <div class="logo-icon">PG</div>
+            <div class="logo-text">PabloG.Dev</div>
+        </div>
+
+        <ul class="nav-links">
+            <li class="nav-btn" data-i18n="nav_home">Início</li>
+            <li data-i18n="nav_services">Serviços</li>
+            <li data-i18n="nav_about">Sobre</li>
+            <li style="display:flex; align-items:center; gap:8px; color:var(--text-primary);">
+                <div class="logo-icon" style="background:var(--accent); color:var(--accent-text); border:none; width:24px; height:24px; font-size:10px;">PG</div>
+                PabloG.Dev
+            </li>
+            <li data-i18n="nav_process">Processo</li>
+            <li data-i18n="nav_contact">Contato</li>
+            <li>
+                <div class="control-group">
+                    <!-- Language Selector -->
+                    <div class="lang-selector">
+                        <button class="lang-btn active" data-lang="pt">PT</button>
+                        <button class="lang-btn" data-lang="es">ES</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                        🌙
+                    </button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- =========================================================
+       HERO SECTION
+       ========================================================= -->
+    <header class="hero container">
+        <div class="hero-left">
+            <p data-i18n="hero_subtext">Transformo ideias em soluções digitais que realmente funcionam. Código limpo, entrega no prazo e suporte que não some.</p>
+        </div>
+
+        <div class="hero-center">
+            <div class="hero-tag-container">
+                <div class="hero-tag" data-i18n="hero_tag">Presença online</div>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero_title">Soluções digitais<br>para <span>seu negócio</span></h1>
+
+            <div class="hero-image-wrapper">
+                <div class="hero-circle"></div>
+                <!-- Container do Modelo 3D GLB -->
+                <div id="hero-model"></div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary" data-i18n="hero_btn_whatsapp">Falar no WhatsApp &rarr;</a>
+                <a href="#" class="btn-outline" data-i18n="hero_btn_diagnostic">Diagnóstico grátis</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="icon-box">🚀</div>
+            <h2 data-i18n="hero_agile">Ágil</h2>
+            <p data-i18n="hero_agile_sub">Entregas rápidas</p>
+        </div>
+    </header>
+
+    <!-- =========================================================
+       SERVICES SECTION
+       ========================================================= -->
+    <section class="services-section">
+        <div class="services-container container">
+            <div class="services-header">
+                <div class="services-title">
+                    <h3 data-i18n="services_subtitle">O QUE FAÇO</h3>
+                    <h2 data-i18n="services_title">Soluções Digitais</h2>
+                </div>
+                <div class="services-description" data-i18n="services_desc">
+                    Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-box">🌐</div>
+                    <h4 data-i18n="service_1_title">Sites que Passam Confiança</h4>
+                    <p data-i18n="service_1_desc">Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.</p>
+                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-box">📊</div>
+                    <h4 data-i18n="service_2_title">Sistemas Personalizados</h4>
+                    <p data-i18n="service_2_desc">Painéis sob medida para controlar clientes, pedidos, reservas, serviços e informações importantes. Mais produtividade e dados organizados.</p>
+                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-box">📅</div>
+                    <h4 data-i18n="service_3_title">Agendamentos Online</h4>
+                    <p data-i18n="service_3_desc">Uma experiência simples para o cliente escolher horário e enviar os dados. Integração automática com WhatsApp. Ideal para serviços.</p>
+                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       SHOWCASE / PORTFÓLIO DE EXEMPLOS
+       ========================================================= -->
+    <section class="showcase-section" id="exemplos">
+        <div class="container">
+            <div class="showcase-header">
+                <h3 data-i18n="showcase_subtitle">PROJETOS REAIS</h3>
+                <h2 data-i18n="showcase_title">Exemplos de Trabalho</h2>
+            </div>
+
+            <div class="showcase-grid">
+
+                <!-- 1. Casamentos & Eventos -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/casamento-site-exemplo/', '_blank')" aria-label="Visualizar Casamentos & Eventos">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Casamentos e Eventos" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">📅</span>
+                                    <span class="overlay-category" data-i18n="cat_events">Eventos</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_1_name">Casamentos & Eventos</h3>
+                                <p class="overlay-description" data-i18n="project_1_desc">Sites elegantes para cerimônias e celebrações</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Moda e Vestuário -->
+                <div class="showcase-card" onclick="window.open('https://roupas-ateller.vercel.app/', '_blank')" aria-label="Visualizar Moda e Vestuário">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Moda e Vestuário" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🛍️</span>
+                                    <span class="overlay-category" data-i18n="cat_ecommerce">E-commerce</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_2_name">Moda e Vestuário</h3>
+                                <p class="overlay-description" data-i18n="project_2_desc">Catálogos e lojas para marcas de moda</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Alimentação e Docerias -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/donuts-site-exemplo/', '_blank')" aria-label="Visualizar Alimentação e Docerias">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80" alt="Alimentação e Docerias" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🧁</span>
+                                    <span class="overlay-category" data-i18n="cat_food">Alimentação</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_3_name">Alimentação e Docerias</h3>
+                                <p class="overlay-description" data-i18n="project_3_desc">Cardápios atrativos para restaurantes e confeitarias</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Saúde e Bem-Estar -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/projeto-drbruno/', '_blank')" aria-label="Visualizar Saúde e Bem-Estar">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Saúde e Bem-Estar" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">❤️</span>
+                                    <span class="overlay-category" data-i18n="cat_health">Saúde</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_4_name">Saúde e Bem-Estar</h3>
+                                <p class="overlay-description" data-i18n="project_4_desc">Páginas profissionais para médicos e clínicas</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. E-commerce Kushi -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/ecommerce-kushi/', '_blank')" aria-label="Visualizar E-commerce de Moda">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="E-commerce de Moda" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🛒</span>
+                                    <span class="overlay-category" data-i18n="cat_ecommerce">E-commerce</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_5_name">E-commerce Kushi</h3>
+                                <p class="overlay-description" data-i18n="project_5_desc">Lojas virtuais completas, modernas e responsivas</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Imobiliárias e Corretores -->
+                <div class="showcase-card" onclick="window.open('https://sistema-web-imobiliaria.vercel.app/', '_blank')" aria-label="Visualizar Imobiliárias">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Imobiliárias e Corretores" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🏠</span>
+                                    <span class="overlay-category" data-i18n="cat_realestate">Imobiliário</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_6_name">Imobiliárias e Corretores</h3>
+                                <p class="overlay-description" data-i18n="project_6_desc">Portais imobiliários com busca avançada de imóveis</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Chilliz - Sorvetes Artesanais -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/sorvete-site-exemplo/', '_blank')" aria-label="Visualizar Chilliz Sorvetes">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=900&q=80" alt="Chilliz Sorvetes" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🍦</span>
+                                    <span class="overlay-category" data-i18n="cat_food">Alimentação</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_7_name">Chilliz - Sorvetes</h3>
+                                <p class="overlay-description" data-i18n="project_7_desc">Página para marcas de sorveteria com design vibrante</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Yoga e Qualidade de Vida -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/yoga-site-exemplo/', '_blank')" aria-label="Visualizar Yoga">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Yoga" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🧘</span>
+                                    <span class="overlay-category" data-i18n="cat_wellness">Bem-Estar</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_8_name">Yoga e Qualidade de Vida</h3>
+                                <p class="overlay-description" data-i18n="project_8_desc">Plataformas para práticas, meditação e bem-estar</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Virtz - Moda Streetwear -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/virtz-site-exemplo/', '_blank')" aria-label="Visualizar Virtz">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a302dad2a434?auto=format&fit=crop&w=900&q=80" alt="Virtz Streetwear" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">👕</span>
+                                    <span class="overlay-category" data-i18n="cat_ecommerce">E-commerce</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_9_name">Virtz - Streetwear</h3>
+                                <p class="overlay-description" data-i18n="project_9_desc">Loja virtual de roupas com design moderno e destacado</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Barbearias e Salões -->
+                <div class="showcase-card" onclick="window.open('https://agendamento-de-barbearia-virid.vercel.app/', '_blank')" aria-label="Visualizar Barbearias">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" alt="Barbearias" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">✂️</span>
+                                    <span class="overlay-category" data-i18n="cat_beauty">Beleza</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_10_name">Barbearias e Salões</h3>
+                                <p class="overlay-description" data-i18n="project_10_desc">Agendamentos e portfólios para profissionais da beleza</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Avora Mart - E-commerce Premium -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/fruit-site-exemplo/', '_blank')" aria-label="Visualizar Avora Mart">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=900&q=80" alt="Avora Mart" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">🛍️</span>
+                                    <span class="overlay-category" data-i18n="cat_ecommerce">E-commerce</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_11_name">Avora Mart - Premium</h3>
+                                <p class="overlay-description" data-i18n="project_11_desc">UI Concept de e-commerce moderno com design premium</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. MUSE Hair Atelier -->
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/muse-site-exemplo/', '_blank')" aria-label="Visualizar MUSE Hair">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="MUSE Hair Atelier" loading="lazy">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-header">
+                                    <span class="overlay-icon">💇‍♀️</span>
+                                    <span class="overlay-category" data-i18n="cat_beauty">Beleza</span>
+                                </div>
+                                <h3 class="overlay-title" data-i18n="project_12_name">MUSE Hair Atelier</h3>
+                                <p class="overlay-description" data-i18n="project_12_desc">Design clean, agendamento integrado e dashboard administrativo</p>
+                                <div class="card-link" data-i18n="card_link">
+                                    👁 Visualizar Template
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       ABOUT SECTION
+       ========================================================= -->
+    <section class="about-section">
+        <div class="about-container container">
+            <div class="about-left">
+                <h3 data-i18n="about_subtitle">SOBRE MIM</h3>
+                <h2>PabloG.Dev</h2>
+                <p data-i18n="about_desc_1">Transformo ideias em soluções digitais que realmente funcionam. Cada projeto é pensado para organizar processos, integrar WhatsApp e gerar resultados concretos para seu negócio.</p>
+                <p data-i18n="about_desc_2">Trabalho com tecnologia para resolver problemas reais. Sem complicação: código limpo, entrega no prazo e suporte que não some depois do projeto.</p>
+                <div class="about-tags">
+                    <span data-i18n="about_tag_1">💻 Código limpo</span>
+                    <span data-i18n="about_tag_2">📱 100% Responsivo</span>
+                    <span data-i18n="about_tag_3">🚀 Entrega Ágil</span>
+                </div>
+            </div>
+            <div class="about-right">
+                <h3 data-i18n="about_quote">"Código que resolve problemas reais"</h3>
+                <p data-i18n="about_quote_sub">Foco em resultados, design impecável e funcionalidade acima de tudo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       PROCESS SECTION
+       ========================================================= -->
+    <section class="process-section">
+        <div class="process-container container">
+            <div class="process-header">
+                <div class="process-left">
+                    <h3 data-i18n="process_subtitle">COMO EU TRABALHO</h3>
+                    <h2 data-i18n="process_title">Da sua ideia<br>ao site pronto</h2>
+                </div>
+                <div class="process-right" data-i18n="process_desc">
+                    Um método simples e transparente para transformar seu projeto em realidade, sem surpresas e com total alinhamento.
+                </div>
+            </div>
+
+            <div class="process-steps">
+                <div class="step-item">
+                    <div class="step-circle">💬</div>
+                    <span class="step-num">01</span>
+                    <h4 data-i18n="step_1_title">Conversa</h4>
+                    <p data-i18n="step_1_desc">Conversamos sobre sua ideia e seus objetivos. Entendo o que você precisa para planejar o melhor caminho.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">📝</div>
+                    <span class="step-num">02</span>
+                    <h4 data-i18n="step_2_title">Planejamento</h4>
+                    <p data-i18n="step_2_desc">Planejo a estrutura, os recursos e o cronograma do projeto para garantir eficiência e entregas no prazo.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">🎨</div>
+                    <span class="step-num">03</span>
+                    <h4 data-i18n="step_3_title">Design</h4>
+                    <p data-i18n="step_3_desc">Desenvolvo um visual moderno, intuitivo e alinhado à sua marca, pensando sempre na melhor experiência para o usuário.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">⚙️</div>
+                    <span class="step-num">04</span>
+                    <h4 data-i18n="step_4_title">Desenvolvimento</h4>
+                    <p data-i18n="step_4_desc">Transformo o projeto em um site rápido, responsivo (celular e PC) e com todas as funcionalidades ativas.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">🔍</div>
+                    <span class="step-num">05</span>
+                    <h4 data-i18n="step_5_title">Revisão</h4>
+                    <p data-i18n="step_5_desc">Você testa o resultado e faço os ajustes necessários até que esteja tudo perfeito para o lançamento.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">🚀</div>
+                    <span class="step-num">06</span>
+                    <h4 data-i18n="step_6_title">Entrega</h4>
+                    <p data-i18n="step_6_desc">Seu site é publicado e fica pronto para receber clientes. E o suporte continua com você.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       FAQ SECTION
+       ========================================================= -->
+    <section class="faq-section">
+        <div class="faq-container container">
+            <div class="faq-header">
+                <div>
+                    <h3 data-i18n="faq_subtitle">DÚVIDAS</h3>
+                    <h2 data-i18n="faq_title">Perguntas Frequentes</h2>
+                </div>
+                <div class="faq-tags" data-i18n="faq_tags">Orçamento · Prazos · Responsivo · Suporte</div>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <span class="faq-num">01</span>
+                    <h4 data-i18n="faq_1">Quanto custa um site?</h4>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-num">02</span>
+                    <h4 data-i18n="faq_2">Quanto tempo leva para o projeto ficar pronto?</h4>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-num">03</span>
+                    <h4 data-i18n="faq_3">O site funciona em celular e computador?</h4>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-num">04</span>
+                    <h4 data-i18n="faq_4">Depois da entrega, você oferece suporte?</h4>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-num">05</span>
+                    <h4 data-i18n="faq_5">Você também desenvolve sistemas personalizados?</h4>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-num">06</span>
+                    <h4 data-i18n="faq_6">Meu site aparecerá no Google?</h4>
+                </div>
+            </div>
+
+            <div class="faq-cta">
+                <p style="margin-bottom: 15px;" data-i18n="faq_cta_text">Ainda tem dúvidas? Fale comigo no WhatsApp</p>
+                <a href="#" class="btn-primary" style="display: inline-flex;" data-i18n="faq_cta_btn">Falar agora &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       STATS BANNER
+       ========================================================= -->
+    <div class="stats-container container">
+        <div class="stat-item">
+            <div class="stat-icon">😊</div>
+            <div class="stat-text">
+                <h3>300+</h3>
+                <p data-i18n="stat_1">Clientes Satisfeitos</p>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">💼</div>
+            <div class="stat-text">
+                <h3>900+</h3>
+                <p data-i18n="stat_2">Projetos Entregues</p>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-text">
+                <h3>150+</h3>
+                <p data-i18n="stat_3">Robôs WhatsApp</p>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">☕</div>
+            <div class="stat-text">
+                <h3>5000+</h3>
+                <p data-i18n="stat_4">Xícaras de Café</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+       FOOTER / CONTATO
+       ========================================================= -->
+    <footer>
+        <div class="footer-container container">
+            <div class="footer-left">
+                <h3>PabloG.Dev</h3>
+                <p data-i18n="footer_desc">Transformo ideias em soluções digitais que realmente funcionam. Código limpo, 100% responsivo e suporte que não acaba na entrega.</p>
+            </div>
+            <div class="footer-right">
+                <h4 data-i18n="footer_title">Vamos conversar?</h4>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span>WhatsApp</span>
+                        <h5>+55 11 96111-1894</h5>
+                        <a href="#" data-i18n="contact_wa">Clique para conversar &rarr;</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>Email</span>
+                        <h5>pgdevsoftware@gmail.com</h5>
+                        <a href="#" data-i18n="contact_email">Enviar email &rarr;</a>
+                    </div>
+                    <div class="contact-item" style="grid-column: span 2; text-align: center;">
+                        <span data-i18n="contact_social_label">Redes Sociais</span>
+                        <h5>@pablog.dev</h5>
+                        <a href="#" data-i18n="contact_social">Siga nas redes &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 PabloG.Dev. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- =========================================================
+       THREE.JS - MODELO 3D GLB COM ANIMAÇÃO
+       ========================================================= -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+        // Pega o container do modelo
+        const container = document.getElementById('hero-model');
+
+        // Cena
+        const scene = new THREE.Scene();
+
+        // Câmera - posicionada mais perto e com leveza
+        const camera = new THREE.PerspectiveCamera(
+            45,
+            container.clientWidth / container.clientHeight,
+            0.1,
+            1000
+        );
+        camera.position.set(0, 1, 3);
+        camera.lookAt(0, 0, 0);
+
+        // Renderer
+        const renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true
+        });
+
+        renderer.setSize(
+            container.clientWidth,
+            container.clientHeight
+        );
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        container.appendChild(renderer.domElement);
+
+        // Luzes
+        const ambient = new THREE.AmbientLight(0xffffff, 2);
+        scene.add(ambient);
+
+        const directional = new THREE.DirectionalLight(0xffffff, 3);
+        directional.position.set(5, 5, 5);
+        scene.add(directional);
+
+        // Carregar modelo GLB com animações
+        const loader = new GLTFLoader();
+
+        // ALTERE O CAMINHO DO SEU MODELO AQUI:
+        // Se estiver na mesma pasta do HTML:
+        // loader.load('./anime+character+3d+model.glb', ...)
+        // Se estiver em uma pasta assets:
+        // loader.load('./assets/anime+character+3d+model.glb', ...)
+        loader.load(
+            './anime+character+3d+model.glb',
+            function(gltf) {
+
+                const model = gltf.scene;
+
+                // Ajuste de escala e posição - personagem maior e bem posicionado
+                model.scale.set(5, 5, 5);
+                model.position.set(0, -4, 0);
+
+                scene.add(model);
+
+                // =====================================================
+                // CONFIGURAÇÃO DAS ANIMAÇÕES DO MODELO
+                // =====================================================
+
+                // Criar o mixer para controlar as animações
+                const mixer = new THREE.AnimationMixer(model);
+
+                // Verificar se o modelo tem animações embutidas
+                if (gltf.animations.length > 0) {
+                    // Toca a primeira animação do modelo
+                    const action = mixer.clipAction(gltf.animations[0]);
+                    action.play();
+                    
+                    // Se tiver mais de uma animação, você pode acessar pelos índices:
+                    // gltf.animations[0] - primeira animação
+                    // gltf.animations[1] - segunda animação
+                    // etc.
+                }
+
+                // Criar um relógio para controlar o tempo
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    requestAnimationFrame(animate);
+
+                    // Atualiza o tempo delta para as animações
+                    const delta = clock.getDelta();
+
+                    // Atualiza o mixer se ele existir
+                    if (mixer) {
+                        mixer.update(delta);
+                    }
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            },
+            undefined,
+            function(error) {
+                console.error('Erro ao carregar o modelo 3D:', error);
+                // Fallback: exibe uma mensagem amigável no container
+                container.innerHTML = `
+                    <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
+                        ⚠️ Modelo 3D não encontrado.<br>
+                        Coloque o arquivo <strong>anime+character+3d+model.glb</strong><br>
+                        na mesma pasta do HTML.
+                    </div>
+                `;
+            }
+        );
+
+        // Ajustar ao redimensionar
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+    </script>
+
+    <!-- =========================================================
+       JAVASCRIPT (TROCA DE TEMA & IDIOMA)
+       ========================================================= -->
+    <script>
+        // --- Sistema de Tema (Dark/Light) ---
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            let theme = htmlElement.getAttribute('data-theme');
+            let newTheme = theme === 'dark' ? 'light' : 'dark';
+
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
+        }
+
+        // --- Sistema Multilíngue (PT, ES, EN) ---
+        const translations = {
+            pt: {
+                nav_home: "Início",
+                nav_services: "Serviços",
+                nav_about: "Sobre",
+                nav_process: "Processo",
+                nav_contact: "Contato",
+                hero_subtext: "Transformo ideias em soluções digitais que realmente funcionam. Código limpo, entrega no prazo e suporte que não some.",
+                hero_tag: "Presença online",
+                hero_title: "Soluções digitais<br>para <span>seu negócio</span>",
+                hero_btn_whatsapp: "Falar no WhatsApp &rarr;",
+                hero_btn_diagnostic: "Diagnóstico grátis",
+                hero_agile: "Ágil",
+                hero_agile_sub: "Entregas rápidas",
+                services_subtitle: "O QUE FAÇO",
+                services_title: "Soluções Digitais",
+                services_desc: "Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.",
+                service_1_title: "Sites que Passam Confiança",
+                service_1_desc: "Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.",
+                service_2_title: "Sistemas Personalizados",
+                service_2_desc: "Painéis sob medida para controlar clientes, pedidos, reservas, serviços e informações importantes. Mais produtividade e dados organizados.",
+                service_3_title: "Agendamentos Online",
+                service_3_desc: "Uma experiência simples para o cliente escolher horário e enviar os dados. Integração automática com WhatsApp. Ideal para serviços.",
+                service_link: "Saiba Mais &rarr;",
+                showcase_subtitle: "PROJETOS REAIS",
+                showcase_title: "Exemplos de Trabalho",
+                cat_events: "Eventos",
+                cat_ecommerce: "E-commerce",
+                cat_food: "Alimentação",
+                cat_health: "Saúde",
+                cat_realestate: "Imobiliário",
+                cat_wellness: "Bem-Estar",
+                cat_beauty: "Beleza",
+                project_1_name: "Casamentos & Eventos",
+                project_1_desc: "Sites elegantes para cerimônias e celebrações",
+                project_2_name: "Moda e Vestuário",
+                project_2_desc: "Catálogos e lojas para marcas de moda",
+                project_3_name: "Alimentação e Docerias",
+                project_3_desc: "Cardápios atrativos para restaurantes e confeitarias",
+                project_4_name: "Saúde e Bem-Estar",
+                project_4_desc: "Páginas profissionais para médicos e clínicas",
+                project_5_name: "E-commerce Kushi",
+                project_5_desc: "Lojas virtuais completas, modernas e responsivas",
+                project_6_name: "Imobiliárias e Corretores",
+                project_6_desc: "Portais imobiliários com busca avançada de imóveis",
+                project_7_name: "Chilliz - Sorvetes",
+                project_7_desc: "Página para marcas de sorveteria com design vibrante",
+                project_8_name: "Yoga e Qualidade de Vida",
+                project_8_desc: "Plataformas para práticas, meditação e bem-estar",
+                project_9_name: "Virtz - Streetwear",
+                project_9_desc: "Loja virtual de roupas com design moderno e destacado",
+                project_10_name: "Barbearias e Salões",
+                project_10_desc: "Agendamentos e portfólios para profissionais da beleza",
+                project_11_name: "Avora Mart - Premium",
+                project_11_desc: "UI Concept de e-commerce moderno com design premium",
+                project_12_name: "MUSE Hair Atelier",
+                project_12_desc: "Design clean, agendamento integrado e dashboard administrativo",
+                card_link: "👁 Visualizar Template",
+                about_subtitle: "SOBRE MIM",
+                about_desc_1: "Transformo ideias em soluções digitais que realmente funcionam. Cada projeto é pensado para organizar processos, integrar WhatsApp e gerar resultados concretos para seu negócio.",
+                about_desc_2: "Trabalho com tecnologia para resolver problemas reais. Sem complicação: código limpo, entrega no prazo e suporte que não some depois do projeto.",
+                about_tag_1: "💻 Código limpo",
+                about_tag_2: "📱 100% Responsivo",
+                about_tag_3: "🚀 Entrega Ágil",
+                about_quote: '"Código que resolve problemas reais"',
+                about_quote_sub: "Foco em resultados, design impecável e funcionalidade acima de tudo.",
+                process_subtitle: "COMO EU TRABALHO",
+                process_title: "Da sua ideia<br>ao site pronto",
+                process_desc: "Um método simples e transparente para transformar seu projeto em realidade, sem surpresas e com total alinhamento.",
+                step_1_title: "Conversa",
+                step_1_desc: "Conversamos sobre sua ideia e seus objetivos. Entendo o que você precisa para planejar o melhor caminho.",
+                step_2_title: "Planejamento",
+                step_2_desc: "Planejo a estrutura, os recursos e o cronograma do projeto para garantir eficiência e entregas no prazo.",
+                step_3_title: "Design",
+                step_3_desc: "Desenvolvo um visual moderno, intuitivo e alinhado à sua marca, pensando sempre na melhor experiência para o usuário.",
+                step_4_title: "Desenvolvimento",
+                step_4_desc: "Transformo o projeto em um site rápido, responsivo (celular e PC) e com todas as funcionalidades ativas.",
+                step_5_title: "Revisão",
+                step_5_desc: "Você testa o resultado e faço os ajustes necessários até que esteja tudo perfeito para o lançamento.",
+                step_6_title: "Entrega",
+                step_6_desc: "Seu site é publicado e fica pronto para receber clientes. E o suporte continua com você.",
+                faq_subtitle: "DÚVIDAS",
+                faq_title: "Perguntas Frequentes",
+                faq_tags: "Orçamento · Prazos · Responsivo · Suporte",
+                faq_1: "Quanto custa um site?",
+                faq_2: "Quanto tempo leva para o projeto ficar pronto?",
+                faq_3: "O site funciona em celular e computador?",
+                faq_4: "Depois da entrega, você oferece suporte?",
+                faq_5: "Você também desenvolve sistemas personalizados?",
+                faq_6: "Meu site aparecerá no Google?",
+                faq_cta_text: "Ainda tem dúvidas? Fale comigo no WhatsApp",
+                faq_cta_btn: "Falar agora &rarr;",
+                stat_1: "Clientes Satisfeitos",
+                stat_2: "Projetos Entregues",
+                stat_3: "Robôs WhatsApp",
+                stat_4: "Xícaras de Café",
+                footer_desc: "Transformo ideias em soluções digitais que realmente funcionam. Código limpo, 100% responsivo e suporte que não acaba na entrega.",
+                footer_title: "Vamos conversar?",
+                contact_wa: "Clique para conversar &rarr;",
+                contact_email: "Enviar email &rarr;",
+                contact_social_label: "Redes Sociais",
+                contact_social: "Siga nas redes &rarr;"
+            },
+            es: {
+                nav_home: "Inicio",
+                nav_services: "Servicios",
+                nav_about: "Sobre mí",
+                nav_process: "Proceso",
+                nav_contact: "Contacto",
+                hero_subtext: "Transformo ideas en soluciones digitales que realmente funcionan. Código limpio, entrega a tiempo y soporte que no desaparece.",
+                hero_tag: "Presencia online",
+                hero_title: "Soluciones digitales<br>para <span>tu negocio</span>",
+                hero_btn_whatsapp: "Hablar por WhatsApp &rarr;",
+                hero_btn_diagnostic: "Diagnóstico gratis",
+                hero_agile: "Ágil",
+                hero_agile_sub: "Entregas rápidas",
+                services_subtitle: "LO QUE HAGO",
+                services_title: "Soluciones Digitales",
+                services_desc: "Sitios modernos, sistemas de gestión e integración con WhatsApp. Todo para profesionalizar tu marca y vender más.",
+                service_1_title: "Sitios que Transmiten Confianza",
+                service_1_desc: "Páginas modernas para presentar tu negocio, mostrar servicios y llevar al cliente directo al WhatsApp. Funciona perfectamente en el celular.",
+                service_2_title: "Sistemas Personalizados",
+                service_2_desc: "Paneles a medida para controlar clientes, pedidos, reservas, servicios e información importante. Más productividad y datos organizados.",
+                service_3_title: "Agendamientos Online",
+                service_3_desc: "Una experiencia simple para que el cliente elija horario y envíe los datos. Integración automática con WhatsApp. Ideal para servicios.",
+                service_link: "Saber Más &rarr;",
+                showcase_subtitle: "PROYECTOS REALES",
+                showcase_title: "Ejemplos de Trabajo",
+                cat_events: "Eventos",
+                cat_ecommerce: "E-commerce",
+                cat_food: "Alimentación",
+                cat_health: "Salud",
+                cat_realestate: "Inmobiliario",
+                cat_wellness: "Bienestar",
+                cat_beauty: "Belleza",
+                project_1_name: "Bodas y Eventos",
+                project_1_desc: "Sitios elegantes para ceremonias y celebraciones",
+                project_2_name: "Moda y Vestimenta",
+                project_2_desc: "Catálogos y tiendas para marcas de moda",
+                project_3_name: "Alimentación y Repostería",
+                project_3_desc: "Menús atractivos para restaurantes y pastelerías",
+                project_4_name: "Salud y Bienestar",
+                project_4_desc: "Páginas profesionales para médicos y clínicas",
+                project_5_name: "E-commerce Kushi",
+                project_5_desc: "Tiendas virtuales completas, modernas y responsivas",
+                project_6_name: "Inmobiliarias y Corredores",
+                project_6_desc: "Portales inmobiliarios con búsqueda avanzada de inmuebles",
+                project_7_name: "Chilliz - Helados",
+                project_7_desc: "Página para marcas de heladería con diseño vibrante",
+                project_8_name: "Yoga y Calidad de Vida",
+                project_8_desc: "Plataformas para prácticas, meditación y bienestar",
+                project_9_name: "Virtz - Streetwear",
+                project_9_desc: "Tienda virtual de ropa con diseño moderno y destacado",
+                project_10_name: "Barberías y Salones",
+                project_10_desc: "Agendamientos y portafolios para profesionales de la belleza",
+                project_11_name: "Avora Mart - Premium",
+                project_11_desc: "UI Concept de e-commerce moderno con diseño premium",
+                project_12_name: "MUSE Hair Atelier",
+                project_12_desc: "Diseño clean, agenda integrada y dashboard administrativo",
+                card_link: "👁 Visualizar Plantilla",
+                about_subtitle: "SOBRE MÍ",
+                about_desc_1: "Transformo ideas en soluciones digitales que realmente funcionan. Cada proyecto está pensado para organizar procesos, integrar WhatsApp y generar resultados concretos para tu negocio.",
+                about_desc_2: "Trabajo con tecnología para resolver problemas reales. Sin complicaciones: código limpio, entrega a tiempo y soporte que no desaparece después del proyecto.",
+                about_tag_1: "💻 Código limpio",
+                about_tag_2: "📱 100% Responsivo",
+                about_tag_3: "🚀 Entrega Ágil",
+                about_quote: '"Código que resuelve problemas reales"',
+                about_quote_sub: "Enfoque en resultados, diseño impecable y funcionalidad por encima de todo.",
+                process_subtitle: "CÓMO TRABAJO",
+                process_title: "De tu idea<br>al sitio listo",
+                process_desc: "Un método simple y transparente para transformar tu proyecto en realidad, sin sorpresas y con total alineación.",
+                step_1_title: "Conversación",
+                step_1_desc: "Conversamos sobre tu idea y tus objetivos. Entiendo lo que necesitas para planificar el mejor camino.",
+                step_2_title: "Planificación",
+                step_2_desc: "Planifico la estructura, los recursos y el cronograma del proyecto para garantizar eficiencia y entregas a tiempo.",
+                step_3_title: "Diseño",
+                step_3_desc: "Desarrollo un visual moderno, intuitivo y alineado a tu marca, pensando siempre en la mejor experiencia para el usuario.",
+                step_4_title: "Desarrollo",
+                step_4_desc: "Transformo el proyecto en un sitio rápido, responsivo (celular y PC) y con todas las funcionalidades activas.",
+                step_5_title: "Revisión",
+                step_5_desc: "Pruebas el resultado y hago los ajustes necesarios hasta que todo esté perfecto para el lanzamiento.",
+                step_6_title: "Entrega",
+                step_6_desc: "Tu sitio se publica y queda listo para recibir clientes. Y el soporte continúa contigo.",
+                faq_subtitle: "DUDAS",
+                faq_title: "Preguntas Frecuentes",
+                faq_tags: "Presupuesto · Plazos · Responsivo · Soporte",
+                faq_1: "¿Cuánto cuesta un sitio?",
+                faq_2: "¿Cuánto tiempo tarda el proyecto en estar listo?",
+                faq_3: "¿El sitio funciona en celular y computadora?",
+                faq_4: "¿Después de la entrega, ofreces soporte?",
+                faq_5: "¿También desarrollas sistemas personalizados?",
+                faq_6: "¿Mi sitio aparecerá en Google?",
+                faq_cta_text: "¿Aún tienes dudas? Háblame por WhatsApp",
+                faq_cta_btn: "Hablar ahora &rarr;",
+                stat_1: "Clientes Satisfechos",
+                stat_2: "Proyectos Entregados",
+                stat_3: "Robots WhatsApp",
+                stat_4: "Tazas de Café",
+                footer_desc: "Transformo ideas en soluciones digitales que realmente funcionan. Código limpio, 100% responsivo y soporte que no termina en la entrega.",
+                footer_title: "¿Hablamos?",
+                contact_wa: "Haz clic para conversar &rarr;",
+                contact_email: "Enviar email &rarr;",
+                contact_social_label: "Redes Sociales",
+                contact_social: "Sígueme en las redes &rarr;"
+            },
+            en: {
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_about: "About",
+                nav_process: "Process",
+                nav_contact: "Contact",
+                hero_subtext: "I turn ideas into digital solutions that actually work. Clean code, on-time delivery, and support that doesn't disappear.",
+                hero_tag: "Online Presence",
+                hero_title: "Digital solutions<br>for <span>your business</span>",
+                hero_btn_whatsapp: "Talk on WhatsApp &rarr;",
+                hero_btn_diagnostic: "Free Diagnosis",
+                hero_agile: "Agile",
+                hero_agile_sub: "Fast Deliveries",
+                services_subtitle: "WHAT I DO",
+                services_title: "Digital Solutions",
+                services_desc: "Modern websites, management systems, and WhatsApp integration. Everything to professionalize your brand and sell more.",
+                service_1_title: "Trustworthy Websites",
+                service_1_desc: "Modern pages to present your business, showcase services, and take the client straight to WhatsApp. Works perfectly on mobile.",
+                service_2_title: "Custom Systems",
+                service_2_desc: "Tailor-made dashboards to control clients, orders, bookings, services, and important info. More productivity and organized data.",
+                service_3_title: "Online Scheduling",
+                service_3_desc: "A simple experience for the client to choose a time and send their info. Auto-integration with WhatsApp. Ideal for services.",
+                service_link: "Learn More &rarr;",
+                showcase_subtitle: "REAL PROJECTS",
+                showcase_title: "Work Examples",
+                cat_events: "Events",
+                cat_ecommerce: "E-commerce",
+                cat_food: "Food",
+                cat_health: "Health",
+                cat_realestate: "Real Estate",
+                cat_wellness: "Wellness",
+                cat_beauty: "Beauty",
+                project_1_name: "Weddings & Events",
+                project_1_desc: "Elegant sites for ceremonies and celebrations",
+                project_2_name: "Fashion & Clothing",
+                project_2_desc: "Catalogs and stores for fashion brands",
+                project_3_name: "Food & Bakeries",
+                project_3_desc: "Attractive menus for restaurants and bakeries",
+                project_4_name: "Health & Wellness",
+                project_4_desc: "Professional pages for doctors and clinics",
+                project_5_name: "Kushi E-commerce",
+                project_5_desc: "Complete, modern, and responsive virtual stores",
+                project_6_name: "Real Estate & Brokers",
+                project_6_desc: "Real estate portals with advanced property search",
+                project_7_name: "Chilliz - Ice Cream",
+                project_7_desc: "Page for ice cream brands with a vibrant design",
+                project_8_name: "Yoga & Quality of Life",
+                project_8_desc: "Platforms for practice, meditation, and wellness",
+                project_9_name: "Virtz - Streetwear",
+                project_9_desc: "Clothing e-commerce with a modern and bold design",
+                project_10_name: "Barbershops & Salons",
+                project_10_desc: "Scheduling and portfolios for beauty professionals",
+                project_11_name: "Avora Mart - Premium",
+                project_11_desc: "Modern e-commerce UI Concept with premium design",
+                project_12_name: "MUSE Hair Atelier",
+                project_12_desc: "Clean design, integrated scheduling, and admin dashboard",
+                card_link: "👁 View Template",
+                about_subtitle: "ABOUT ME",
+                about_desc_1: "I turn ideas into digital solutions that actually work. Each project is designed to organize processes, integrate WhatsApp, and generate concrete results for your business.",
+                about_desc_2: "I work with technology to solve real problems. No complications: clean code, on-time delivery, and support that doesn't vanish after the project.",
+                about_tag_1: "💻 Clean Code",
+                about_tag_2: "📱 100% Responsive",
+                about_tag_3: "🚀 Agile Delivery",
+                about_quote: '"Code that solves real problems"',
+                about_quote_sub: "Focus on results, impeccable design, and functionality above all.",
+                process_subtitle: "HOW I WORK",
+                process_title: "From your idea<br>to the ready website",
+                process_desc: "A simple and transparent method to turn your project into reality, without surprises and with full alignment.",
+                step_1_title: "Talk",
+                step_1_desc: "We talk about your idea and goals. I understand what you need to plan the best path.",
+                step_2_title: "Planning",
+                step_2_desc: "I plan the structure, resources, and project schedule to ensure efficiency and on-time delivery.",
+                step_3_title: "Design",
+                step_3_desc: "I develop a modern, intuitive look aligned with your brand, always thinking about the best user experience.",
+                step_4_title: "Development",
+                step_4_desc: "I turn the project into a fast, responsive (mobile and PC) site with all active features.",
+                step_5_title: "Review",
+                step_5_desc: "You test the result and I make the necessary adjustments until everything is perfect for launch.",
+                step_6_title: "Delivery",
+                step_6_desc: "Your site is published and ready to receive clients. And support continues with you.",
+                faq_subtitle: "QUESTIONS",
+                faq_title: "Frequently Asked Questions",
+                faq_tags: "Budget · Deadlines · Responsive · Support",
+                faq_1: "How much does a website cost?",
+                faq_2: "How long does it take for the project to be ready?",
+                faq_3: "Does the site work on mobile and desktop?",
+                faq_4: "After delivery, do you offer support?",
+                faq_5: "Do you also develop custom systems?",
+                faq_6: "Will my site appear on Google?",
+                faq_cta_text: "Still have doubts? Talk to me on WhatsApp",
+                faq_cta_btn: "Talk now &rarr;",
+                stat_1: "Happy Clients",
+                stat_2: "Delivered Projects",
+                stat_3: "WhatsApp Bots",
+                stat_4: "Cups of Coffee",
+                footer_desc: "I turn ideas into digital solutions that actually work. Clean code, 100% responsive, and support that doesn't end at delivery.",
+                footer_title: "Let's talk?",
+                contact_wa: "Click to chat &rarr;",
+                contact_email: "Send email &rarr;",
+                contact_social_label: "Social Media",
+                contact_social: "Follow on socials &rarr;"
+            }
+        };
+
+        const langButtons = document.querySelectorAll('.lang-btn');
+
+        function setLanguage(lang) {
+            // Update active state of buttons
+            langButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // Get translation object
+            const t = translations[lang];
+            if (!t) return;
+
+            // Update all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) {
+                    el.innerHTML = t[key]; // Use innerHTML to allow <br> tags
+                }
+            });
+
+            // Save preference
+            localStorage.setItem('lang', lang);
+        }
+
+        // Load saved language or default to 'pt'
+        const savedLang = localStorage.getItem('lang') || 'pt';
+        setLanguage(savedLang);
+
+        // Add click events to language buttons
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.dataset.lang);
+            });
+        });
+    </script>
+
+</body>
+</html>
