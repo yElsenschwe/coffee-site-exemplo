@@ -1891,7 +1891,7 @@
         // LAZY LOADING DO THREE.JS - Carrega apenas quando a Hero entra na tela
         // =========================================================
         const heroModelContainer = document.getElementById('hero-model');
-        
+
         // Função para carregar o Three.js e o modelo
         async function loadThreeJs() {
             // Importa o Three.js e o GLTFLoader dinamicamente
@@ -1938,7 +1938,7 @@
             const loader = new GLTFLoader();
 
             loader.load(
-                './anime+character+3d+model.glb',
+                './Untitled.glb',
                 function(gltf) {
                     const model = gltf.scene;
                     model.scale.set(5, 5, 5);
@@ -1970,7 +1970,7 @@
                     heroModelContainer.innerHTML = `
                         <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
                             ⚠️ Modelo 3D não encontrado.<br>
-                            Coloque o arquivo <strong>anime+character+3d+model.glb</strong><br>
+                            Coloque o arquivo <strong>Untitled.glb</strong><br>
                             na mesma pasta do HTML.
                         </div>
                     `;
