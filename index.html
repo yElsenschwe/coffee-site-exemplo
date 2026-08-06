@@ -1390,74 +1390,219 @@
         }
 
         /* =========================================================
-           FOOTER / CONTATO
+           FOOTER / CONTATO - NOVO VISUAL CLEAN
            ========================================================= */
-        footer {
+        .footer-section {
             background: var(--bg-primary);
-            padding: 60px 20px 20px;
+            padding: 80px 0 0 0;
             border-top: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
         }
+
+        .footer-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
         .footer-container {
+            position: relative;
+            z-index: 1;
             display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 40px;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            padding: 0 20px 60px;
+            max-width: var(--container);
+            margin: 0 auto;
         }
-        .footer-left h3 {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: var(--text-primary);
-        }
-        .footer-left p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-        .footer-right h4 {
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+
+        /* Lado esquerdo do footer */
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
             gap: 20px;
         }
-        .contact-item {
+
+        .footer-brand .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand .logo-icon {
+            width: 44px;
+            height: 44px;
+            font-size: 16px;
+            background: var(--accent);
+            color: var(--accent-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .footer-brand .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .footer-brand .brand-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 380px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-accent);
+        }
+
+        /* Lado direito - contatos */
+        .footer-contacts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .footer-contact-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
-            padding: 20px;
-            transition: border-color var(--transition), background-color var(--transition);
+            padding: 24px 26px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
         }
-        .contact-item:hover {
+
+        .footer-contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .footer-contact-card:hover {
             border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
             background: var(--surface-hover);
         }
-        .contact-item span {
-            font-size: 12px;
+
+        .footer-contact-card:hover::before {
+            opacity: 1;
+        }
+
+        .footer-contact-card .contact-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .footer-contact-card .contact-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
             color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 4px;
         }
-        .contact-item h5 {
-            font-size: 14px;
-            margin: 5px 0;
+
+        .footer-contact-card .contact-value {
+            font-size: 15px;
+            font-weight: 500;
             color: var(--text-primary);
+            margin-bottom: 6px;
         }
-        .contact-item a {
+
+        .footer-contact-card .contact-link {
             font-size: 13px;
             color: var(--accent);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap var(--transition);
         }
-        .footer-bottom {
+
+        .footer-contact-card .contact-link:hover {
+            gap: 12px;
+        }
+
+        .footer-contact-card.full-width {
+            grid-column: span 2;
             text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
+            padding: 28px 26px;
+        }
+
+        .footer-contact-card.full-width .contact-icon {
+            font-size: 28px;
+        }
+
+        .footer-contact-card.full-width .contact-value {
+            font-size: 17px;
+        }
+
+        /* Linha divisória com copyright */
+        .footer-bottom {
             border-top: 1px solid var(--border);
+            padding: 24px 20px;
+            text-align: center;
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+
+        .footer-bottom p {
             font-size: 13px;
             color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .footer-bottom span {
+            color: var(--accent);
         }
 
         /* =========================================================
-           RESPONSIVIDADE - AJUSTE DO SLIDER EM TODOS OS DISPOSITIVOS
+           RESPONSIVIDADE
            ========================================================= */
-
-        /* Desktop padrão - já definido acima */
 
         /* Notebook (1024px) */
         @media (max-width: 1024px) {
@@ -1492,6 +1637,15 @@
                 width: 9px;
                 height: 9px;
             }
+
+            .footer-container {
+                gap: 40px;
+                padding: 0 20px 50px;
+            }
+            .footer-contacts {
+                gap: 18px;
+            }
+
             .services-grid-wrapper {
                 grid-template-columns: 1fr;
             }
@@ -1567,6 +1721,22 @@
                 height: 8px;
                 gap: 8px;
             }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 20px 40px;
+            }
+            .footer-brand .brand-description {
+                max-width: 100%;
+            }
+            .footer-contacts {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .footer-contact-card.full-width {
+                grid-column: span 2;
+            }
         }
 
         /* Tablet menor (768px) */
@@ -1613,6 +1783,24 @@
                 gap: 8px;
             }
 
+            .footer-section {
+                padding: 50px 0 0 0;
+            }
+            .footer-container {
+                gap: 30px;
+                padding: 0 20px 30px;
+            }
+            .footer-contacts {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .footer-contact-card.full-width {
+                grid-column: span 1;
+            }
+            .footer-contact-card {
+                padding: 20px 22px;
+            }
+
             .services-header h2 {
                 font-size: 30px;
             }
@@ -1651,12 +1839,6 @@
                 gap: 10px;
             }
             .faq-grid {
-                grid-template-columns: 1fr;
-            }
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-            .contact-grid {
                 grid-template-columns: 1fr;
             }
             .stats-container {
@@ -1728,6 +1910,22 @@
                 gap: 7px;
             }
 
+            .footer-container {
+                padding: 0 16px 25px;
+            }
+            .footer-contact-card {
+                padding: 18px 18px;
+            }
+            .footer-contact-card .contact-value {
+                font-size: 14px;
+            }
+            .footer-bottom {
+                padding: 18px 16px;
+            }
+            .footer-bottom p {
+                font-size: 12px;
+            }
+
             .showcase-section {
                 padding: 30px 0;
             }
@@ -1790,6 +1988,56 @@
             .slider-dot {
                 width: 6px;
                 height: 6px;
+            }
+
+            .footer-section {
+                padding: 40px 0 0 0;
+            }
+            .footer-container {
+                gap: 25px;
+                padding: 0 16px 20px;
+            }
+            .footer-brand .logo-text {
+                font-size: 20px;
+            }
+            .footer-brand .brand-description {
+                font-size: 13px;
+            }
+            .footer-social a {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+            .footer-contacts {
+                gap: 12px;
+            }
+            .footer-contact-card {
+                padding: 16px 16px;
+            }
+            .footer-contact-card .contact-icon {
+                font-size: 18px;
+                margin-bottom: 4px;
+            }
+            .footer-contact-card .contact-label {
+                font-size: 10px;
+            }
+            .footer-contact-card .contact-value {
+                font-size: 13px;
+            }
+            .footer-contact-card .contact-link {
+                font-size: 12px;
+            }
+            .footer-contact-card.full-width .contact-icon {
+                font-size: 22px;
+            }
+            .footer-contact-card.full-width .contact-value {
+                font-size: 15px;
+            }
+            .footer-bottom {
+                padding: 16px 16px;
+            }
+            .footer-bottom p {
+                font-size: 11px;
             }
 
             .navbar {
@@ -1872,6 +2120,34 @@
             .btn-pill-outline {
                 font-size: 12px;
                 padding: 8px 16px;
+            }
+
+            .footer-container {
+                padding: 0 12px 16px;
+                gap: 20px;
+            }
+            .footer-contact-card {
+                padding: 14px 14px;
+            }
+            .footer-contact-card .contact-value {
+                font-size: 12px;
+            }
+            .footer-contact-card .contact-link {
+                font-size: 11px;
+            }
+            .footer-brand .logo-text {
+                font-size: 18px;
+            }
+            .footer-brand .brand-description {
+                font-size: 12px;
+            }
+            .footer-social a {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+            .footer-bottom p {
+                font-size: 10px;
             }
         }
     </style>
@@ -2463,37 +2739,56 @@
     </div>
 
     <!-- =========================================================
-       FOOTER / CONTATO
+       FOOTER / CONTATO - NOVO VISUAL CLEAN
        ========================================================= -->
-    <footer>
-        <div class="footer-container container">
-            <div class="footer-left">
-                <h3>PabloG.Dev</h3>
-                <p data-i18n="footer_desc">Transformo ideias em soluções digitais que realmente funcionam. Código limpo, 100% responsivo e suporte que não acaba na entrega.</p>
+    <footer class="footer-section">
+        <div class="footer-container">
+            <!-- Lado Esquerdo - Brand -->
+            <div class="footer-brand">
+                <div class="logo-group">
+                    <div class="logo-icon">PG</div>
+                    <div class="logo-text">PabloG.Dev</div>
+                </div>
+                <p class="brand-description" data-i18n="footer_desc">
+                    Transformo ideias em soluções digitais que realmente funcionam. 
+                    Código limpo, 100% responsivo e suporte que não acaba na entrega.
+                </p>
+                <div class="footer-social">
+                    <a href="#" aria-label="GitHub">🐙</a>
+                    <a href="#" aria-label="LinkedIn">🔗</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="YouTube">▶️</a>
+                </div>
             </div>
-            <div class="footer-right">
-                <h4 data-i18n="footer_title">Vamos conversar?</h4>
-                <div class="contact-grid">
-                    <div class="contact-item">
-                        <span>WhatsApp</span>
-                        <h5>+55 11 96111-1894</h5>
-                        <a href="#" data-i18n="contact_wa">Clique para conversar &rarr;</a>
-                    </div>
-                    <div class="contact-item">
-                        <span>Email</span>
-                        <h5>pgdevsoftware@gmail.com</h5>
-                        <a href="#" data-i18n="contact_email">Enviar email &rarr;</a>
-                    </div>
-                    <div class="contact-item" style="grid-column: span 2; text-align: center;">
-                        <span data-i18n="contact_social_label">Redes Sociais</span>
-                        <h5>@pablog.dev</h5>
-                        <a href="#" data-i18n="contact_social">Siga nas redes &rarr;</a>
-                    </div>
+
+            <!-- Lado Direito - Contatos -->
+            <div class="footer-contacts">
+                <div class="footer-contact-card">
+                    <span class="contact-icon">📱</span>
+                    <div class="contact-label" data-i18n="contact_wa_label">WhatsApp</div>
+                    <div class="contact-value">+55 11 96111-1894</div>
+                    <a href="#" class="contact-link" data-i18n="contact_wa">Clique para conversar →</a>
+                </div>
+
+                <div class="footer-contact-card">
+                    <span class="contact-icon">✉️</span>
+                    <div class="contact-label" data-i18n="contact_email_label">E-mail</div>
+                    <div class="contact-value">pgdevsoftware@gmail.com</div>
+                    <a href="#" class="contact-link" data-i18n="contact_email">Enviar e-mail →</a>
+                </div>
+
+                <div class="footer-contact-card full-width">
+                    <span class="contact-icon">🌐</span>
+                    <div class="contact-label" data-i18n="contact_social_label">Redes Sociais</div>
+                    <div class="contact-value">@pablog.dev</div>
+                    <a href="#" class="contact-link" data-i18n="contact_social">Siga nas redes →</a>
                 </div>
             </div>
         </div>
+
+        <!-- Copyright -->
         <div class="footer-bottom">
-            &copy; 2024 PabloG.Dev. Todos os direitos reservados.
+            <p>&copy; 2024 <span>PabloG.Dev</span> — Todos os direitos reservados.</p>
         </div>
     </footer>
 
@@ -2612,34 +2907,24 @@
         let sliderInterval;
 
         function showImage(index) {
-            // Remove active de todas as imagens
             heroImages.forEach(img => {
                 img.classList.remove('active');
                 img.classList.remove('fade-in');
             });
-
-            // Remove active de todos os dots
             dots.forEach(dot => dot.classList.remove('active'));
-
-            // Adiciona active na imagem e no dot
             heroImages[index].classList.add('active');
             heroImages[index].classList.add('fade-in');
             dots[index].classList.add('active');
-
             currentIndex = index;
         }
 
         function nextImage() {
             const nextIndex = (currentIndex + 1) % heroImages.length;
-            
-            // Animação de saída suave
             heroImages[currentIndex].classList.remove('active');
             heroImages[currentIndex].classList.add('fade-out');
-            
             setTimeout(() => {
                 heroImages[currentIndex].classList.remove('fade-out');
             }, 1200);
-            
             showImage(nextIndex);
         }
 
@@ -2655,7 +2940,6 @@
             }
         }
 
-        // Clique nos dots para trocar imagem manualmente
         dots.forEach((dot, index) => {
             dot.addEventListener('click', () => {
                 stopSlider();
@@ -2664,12 +2948,10 @@
             });
         });
 
-        // Pausa o slider quando o mouse está sobre a imagem
         const heroWrapper = document.querySelector('.hero-image-wrapper');
         heroWrapper.addEventListener('mouseenter', stopSlider);
         heroWrapper.addEventListener('mouseleave', startSlider);
 
-        // Inicia o slider
         showImage(0);
         startSlider();
 
@@ -2825,11 +3107,12 @@
                 stat_3: "Robôs WhatsApp",
                 stat_4: "Xícaras de Café",
                 footer_desc: "Transformo ideias em soluções digitais que realmente funcionam. Código limpo, 100% responsivo e suporte que não acaba na entrega.",
-                footer_title: "Vamos conversar?",
-                contact_wa: "Clique para conversar &rarr;",
-                contact_email: "Enviar email &rarr;",
+                contact_wa_label: "WhatsApp",
+                contact_wa: "Clique para conversar →",
+                contact_email_label: "E-mail",
+                contact_email: "Enviar e-mail →",
                 contact_social_label: "Redes Sociais",
-                contact_social: "Siga nas redes &rarr;"
+                contact_social: "Siga nas redes →"
             },
             es: {
                 nav_home: "Inicio",
@@ -2927,11 +3210,12 @@
                 stat_3: "Robots WhatsApp",
                 stat_4: "Tazas de Café",
                 footer_desc: "Transformo ideas en soluciones digitales que realmente funcionan. Código limpio, 100% responsivo y soporte que no termina en la entrega.",
-                footer_title: "¿Hablamos?",
-                contact_wa: "Haz clic para conversar &rarr;",
-                contact_email: "Enviar email &rarr;",
+                contact_wa_label: "WhatsApp",
+                contact_wa: "Haz clic para conversar →",
+                contact_email_label: "E-mail",
+                contact_email: "Enviar e-mail →",
                 contact_social_label: "Redes Sociales",
-                contact_social: "Sígueme en las redes &rarr;"
+                contact_social: "Sígueme en las redes →"
             },
             en: {
                 nav_home: "Home",
@@ -3029,11 +3313,12 @@
                 stat_3: "WhatsApp Bots",
                 stat_4: "Cups of Coffee",
                 footer_desc: "I turn ideas into digital solutions that actually work. Clean code, 100% responsive, and support that doesn't end at delivery.",
-                footer_title: "Let's talk?",
-                contact_wa: "Click to chat &rarr;",
-                contact_email: "Send email &rarr;",
+                contact_wa_label: "WhatsApp",
+                contact_wa: "Click to chat →",
+                contact_email_label: "E-mail",
+                contact_email: "Send e-mail →",
                 contact_social_label: "Social Media",
-                contact_social: "Follow on socials &rarr;"
+                contact_social: "Follow on socials →"
             }
         };
 
