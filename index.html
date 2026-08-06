@@ -1,16 +1,37 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PabloG.Dev - Soluções Digitais</title>
 
     <!-- Fonte Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
     <style>
+        /* =========================================================
+           SCROLLBAR PERSONALIZADA
+           ========================================================= */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+            border: 2px solid var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+
         /* =========================================================
            THEME TOKENS - PabloG.Dev
            ========================================================= */
@@ -118,7 +139,7 @@
         }
 
         /* =========================================================
-           NAVBAR & MULTILANGUAGE
+           NAVBAR - FIXA E RESPONSIVA
            ========================================================= */
         .navbar {
             background-color: var(--surface);
@@ -129,17 +150,25 @@
             border-radius: var(--radius-full);
             margin: 25px auto;
             max-width: var(--container);
-            position: relative;
-            z-index: 10;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+            backdrop-filter: blur(10px);
+            background-color: rgba(16, 41, 95, 0.92);
+        }
+
+        [data-theme="light"] .navbar {
+            background-color: rgba(255, 255, 255, 0.92);
         }
 
         .logo-group {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .logo-icon {
@@ -172,9 +201,19 @@
         .nav-links li {
             cursor: pointer;
             transition: color var(--transition);
+            white-space: nowrap;
         }
 
         .nav-links li:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links .nav-item {
+            cursor: pointer;
+            transition: color var(--transition);
+        }
+
+        .nav-links .nav-item:hover {
             color: var(--text-primary);
         }
 
@@ -186,6 +225,7 @@
             font-weight: 500;
             font-size: 14px;
             transition: background-color var(--transition), box-shadow var(--transition);
+            cursor: pointer;
         }
 
         .nav-btn:hover {
@@ -197,9 +237,9 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
-        /* Language Selector */
         .lang-selector {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
@@ -228,7 +268,6 @@
             color: var(--accent-text);
         }
 
-        /* Theme Toggle */
         .theme-toggle {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
@@ -249,189 +288,329 @@
             border-color: var(--border-hover);
         }
 
+        .menu-toggle {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+            flex-shrink: 0;
+        }
+        .menu-toggle:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+        }
+
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .nav-overlay.active {
+            opacity: 1;
+        }
+
+        .nav-mobile {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 1001;
+            padding: 30px 25px;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .nav-mobile.active {
+            right: 0;
+        }
+
+        .nav-mobile .close-menu {
+            align-self: flex-end;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        .nav-mobile .close-menu:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-mobile .mobile-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .nav-mobile .mobile-logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+        .nav-mobile .mobile-logo .logo-text {
+            font-size: 20px;
+        }
+
+        .nav-mobile .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .nav-mobile .mobile-nav-links li {
+            font-size: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: color var(--transition);
+            color: var(--text-secondary);
+        }
+        .nav-mobile .mobile-nav-links li:hover {
+            color: var(--text-primary);
+        }
+        .nav-mobile .mobile-nav-links .nav-btn {
+            border: none;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .nav-mobile .mobile-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
         /* =========================================================
-           HERO SECTION
+           HERO SECTION - VISUAL IGUAL À IMAGEM
            ========================================================= */
         .hero {
             padding: 40px 20px 100px;
             display: grid;
-            grid-template-columns: 1fr 1.8fr 1fr;
+            grid-template-columns: 280px 1fr 280px;
+            gap: 40px;
             align-items: center;
-            gap: 20px;
+        }
+
+        /* --- Lado Esquerdo --- */
+        .hero-left {
+            display: flex;
+            align-items: center;
         }
 
         .hero-left p {
-            font-size: 13px;
-            line-height: 1.8;
+            font-size: 15px;
+            line-height: 1.6;
             color: var(--text-secondary);
-            max-width: 250px;
-            border-left: 3px solid var(--border);
-            padding-left: 15px;
+            max-width: 280px;
+            border-left: 4px solid var(--accent);
+            padding-left: 20px;
         }
 
+        /* --- Centro (Título, Círculo, Foto, Botões) --- */
         .hero-center {
             display: flex;
             flex-direction: column;
             align-items: center;
             position: relative;
+            z-index: 1;
         }
 
-        .hero-tag-container {
+        .hero-tag-wrapper {
             position: relative;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .hero-tag {
-            background: var(--surface);
-            color: var(--text-secondary);
-            padding: 4px 16px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 6px 18px;
             border-radius: var(--radius-full);
             border: 1px solid var(--border);
-            font-size: 13px;
-            font-weight: 400;
+            font-size: 14px;
+            font-weight: 500;
             box-shadow: var(--shadow-sm);
         }
 
-        .hero-tag-container::before {
+        .hero-tag-wrapper::before {
             content: '⚡';
             position: absolute;
-            top: -12px;
-            right: -20px;
+            top: -10px;
+            right: -18px;
             color: var(--accent);
-            font-size: 20px;
+            font-size: 24px;
             transform: rotate(15deg);
+        }
+        .hero-tag-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: -30px;
+            width: 30px;
+            height: 15px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            border-radius: 50% 50% 0 0;
+            border-bottom: none;
+            transform: rotate(-40deg);
+            opacity: 0.5;
         }
 
         .hero-title {
-            font-size: 42px;
-            line-height: 1.2;
+            font-size: 48px;
+            line-height: 1.15;
             font-weight: 600;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             text-align: center;
             z-index: 2;
             position: relative;
+            letter-spacing: -1px;
         }
 
         .hero-title span {
             color: var(--accent);
         }
 
-        .hero-title::before {
-            content: ' //// ';
-            position: absolute;
-            left: 20px;
-            top: 40px;
-            color: var(--accent);
-            font-weight: 300;
-            font-size: 30px;
-            transform: rotate(-30deg);
-            opacity: 0.6;
-            letter-spacing: -5px;
-        }
-
-        /* HERO IMAGE WRAPPER - Modelo 3D */
         .hero-image-wrapper {
             position: relative;
             width: 100%;
-            max-width: 380px;
-            height: 380px;
+            max-width: 450px;
+            height: 450px;
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            margin-bottom: 30px;
+            margin-bottom: -45px; /* Puxa os botões para cima da imagem */
+            z-index: 1;
         }
 
+        /* Círculo laranja sólido grande atrás da pessoa */
         .hero-circle {
             position: absolute;
-            width: 300px;
-            height: 300px;
-            background-color: var(--accent);
-            border-radius: 50%;
             bottom: 0;
-            z-index: 0;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 1;
         }
 
-        /* Container do modelo 3D */
-        #hero-model {
+        .hero-person-img {
             position: relative;
             z-index: 2;
-            width: 100%;
-            height: 400px;
+            width: 420px;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 0;
+            margin-bottom: 0;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            display: block;
         }
 
-        #hero-model canvas {
-            width: 100% !important;
-            height: 100% !important;
-        }
-
+        /* Botões estilo pílula, sobrepostos */
         .hero-buttons {
             display: flex;
-            gap: 15px;
-            z-index: 2;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: var(--accent-text);
-            padding: 12px 28px;
-            border-radius: var(--radius-full);
-            font-size: 14px;
-            font-weight: 500;
-            border: 1px solid var(--accent);
-            display: flex;
             align-items: center;
-            gap: 8px;
-            transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            border-color: var(--accent-hover);
-            box-shadow: var(--shadow-accent);
-            transform: scale(1.02);
-        }
-
-        .btn-outline {
             background: var(--surface-glass);
-            color: var(--text-secondary);
-            padding: 12px 28px;
+            backdrop-filter: blur(10px);
             border-radius: var(--radius-full);
-            font-size: 14px;
-            font-weight: 500;
+            padding: 5px;
             border: 1px solid var(--border);
-            backdrop-filter: blur(5px);
-            transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+            position: relative;
+            z-index: 10;
+            margin-bottom: 20px;
         }
-
-        .btn-outline:hover {
-            background: var(--surface);
-            color: var(--text-primary);
+        
+        [data-theme="light"] .hero-buttons {
+            background: rgba(255, 255, 255, 0.8);
             border-color: var(--border-hover);
         }
 
+        .btn-pill-primary {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color var(--transition), transform var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-pill-primary:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-pill-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            transition: color var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-pill-outline:hover {
+            color: var(--text-primary);
+        }
+
+        /* --- Lado Direito --- */
         .hero-right {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-left: 20px;
             text-align: center;
+            gap: 5px;
         }
 
-        .hero-right .icon-box {
-            font-size: 30px;
-            margin-bottom: 5px;
+        .hero-stars {
+            color: var(--accent);
+            font-size: 20px;
+            letter-spacing: 2px;
         }
 
         .hero-right h2 {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 600;
-            margin-bottom: 2px;
-            color: var(--accent);
+            color: var(--text-primary);
+            margin: 5px 0 0 0;
+            line-height: 1;
         }
 
         .hero-right p {
             font-size: 14px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             font-weight: 400;
         }
 
@@ -448,11 +627,11 @@
         .services-section::before {
             content: '';
             position: absolute;
-            bottom: -150px;
-            left: -150px;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(243, 195, 22, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.05) 0%, transparent 70%);
             border-radius: 50%;
             z-index: 0;
         }
@@ -460,11 +639,11 @@
         .services-section::after {
             content: '';
             position: absolute;
-            top: -100px;
-            right: -50px;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(243, 195, 22, 0.06) 0%, transparent 60%);
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.04) 0%, transparent 60%);
             border-radius: 50%;
             z-index: 0;
         }
@@ -475,91 +654,166 @@
         }
 
         .services-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 50px;
+            text-align: center;
+            margin-bottom: 60px;
         }
 
-        .services-title h3 {
+        .services-header h3 {
             color: var(--accent);
             font-size: 14px;
             font-weight: 500;
-            margin-bottom: 5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
-        .services-title h2 {
-            font-size: 34px;
-            font-weight: 600;
+        .services-header h2 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 15px;
         }
 
-        .services-description {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.6;
-            max-width: 500px;
-            text-align: right;
+        .services-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .services-grid-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
         }
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            grid-template-columns: 1fr;
+            gap: 20px;
         }
 
         .service-card {
-            background-color: var(--surface);
-            padding: 35px 30px;
+            background: var(--surface);
+            padding: 28px 30px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+            transition: all var(--transition);
             position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity var(--transition);
         }
 
         .service-card:hover {
             border-color: var(--border-accent);
-            transform: translateY(-5px);
+            transform: translateX(8px);
             box-shadow: var(--shadow-md);
             background: var(--surface-hover);
         }
 
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
         .service-icon-box {
-            width: 45px;
-            height: 45px;
-            background-color: var(--accent-soft);
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: var(--accent-soft);
             border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
             color: var(--accent);
-            font-size: 22px;
+            font-size: 24px;
+            transition: all var(--transition);
         }
 
-        .service-card h4 {
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 12px;
+        .service-card:hover .service-icon-box {
+            background: var(--accent);
+            color: var(--accent-text);
+            transform: scale(1.05);
         }
 
-        .service-card p {
+        .service-content {
+            flex: 1;
+        }
+
+        .service-content h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .service-content p {
             font-size: 13px;
             color: var(--text-muted);
             line-height: 1.6;
-            margin-bottom: 25px;
+            margin-bottom: 0;
         }
 
         .service-link {
             font-size: 13px;
-            color: var(--text-secondary);
-            display: flex;
+            color: var(--accent);
+            display: inline-flex;
             align-items: center;
-            gap: 5px;
-            transition: color var(--transition);
+            gap: 6px;
+            margin-top: 12px;
+            font-weight: 500;
+            transition: gap var(--transition);
         }
 
         .service-link:hover {
-            color: var(--accent);
+            gap: 12px;
+        }
+
+        .services-3d-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            background: var(--surface-glass);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            position: relative;
+        }
+
+        .services-3d-wrapper::after {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 28px;
+            opacity: 0.5;
+        }
+
+        #services-model {
+            width: 100%;
+            max-width: 450px;
+            height: 400px;
+            position: relative;
+        }
+
+        #services-model canvas {
+            width: 100% !important;
+            height: 100% !important;
         }
 
         /* =========================================================
@@ -745,14 +999,6 @@
             box-shadow: 0 8px 40px rgba(243, 195, 22, 0.4);
         }
 
-        .card-link svg {
-            transition: transform 0.3s ease;
-        }
-
-        .card-link:hover svg {
-            transform: translateX(4px) scale(1.1);
-        }
-
         /* =========================================================
            ABOUT SECTION
            ========================================================= */
@@ -912,7 +1158,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
         .faq-header h3 {
             color: var(--accent);
@@ -928,39 +1174,102 @@
             color: var(--text-muted);
             font-size: 13px;
         }
+
         .faq-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 16px;
         }
+
         .faq-item {
             background-color: var(--surface);
-            padding: 20px 25px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            transition: border-color var(--transition);
+            transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+            overflow: hidden;
         }
+
         .faq-item:hover {
             border-color: var(--border-accent);
+            background: var(--surface-hover);
         }
-        .faq-item .faq-num {
+
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 15px;
+            user-select: none;
+        }
+
+        .faq-question .faq-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .faq-question .faq-num {
             color: var(--accent);
-            font-weight: 600;
-            font-size: 12px;
-            display: block;
-            margin-bottom: 5px;
+            font-weight: 700;
+            font-size: 14px;
+            min-width: 32px;
         }
-        .faq-item h4 {
+
+        .faq-question h4 {
             font-weight: 500;
-            font-size: 16px;
-            color: var(--text-secondary);
+            font-size: 15px;
+            color: var(--text-primary);
+            transition: color var(--transition);
         }
+
+        .faq-question .faq-toggle {
+            color: var(--text-muted);
+            font-size: 20px;
+            transition: transform 0.3s ease, color var(--transition);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+            color: var(--accent);
+        }
+
+        .faq-item.active {
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+            padding: 0 25px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 25px 22px 25px;
+        }
+
+        .faq-answer p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding-top: 4px;
+            border-top: 1px solid var(--border);
+        }
+
         .faq-cta {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
         }
         .faq-cta p {
             color: var(--text-muted);
+            margin-bottom: 16px;
         }
 
         /* =========================================================
@@ -1092,9 +1401,17 @@
             .hero-right {
                 align-items: flex-start;
                 padding-left: 0;
+                text-align: left;
             }
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .services-grid-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .services-3d-wrapper {
+                order: -1;
+            }
+            #services-model {
+                max-width: 400px;
+                height: 350px;
             }
             .process-steps {
                 grid-template-columns: repeat(2, 1fr);
@@ -1106,7 +1423,6 @@
             .about-tags {
                 justify-content: center;
             }
-
             .showcase-grid {
                 gap: 24px;
             }
@@ -1116,65 +1432,86 @@
             .overlay-description {
                 font-size: 0.85rem;
             }
+            .faq-grid {
+                gap: 12px;
+            }
         }
 
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                gap: 15px;
-                padding: 20px;
-                border-radius: var(--radius-lg);
-                margin: 15px auto;
-                width: 90%;
-            }
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-                font-size: 13px;
-            }
-            .control-group {
-                flex-direction: row;
-                gap: 10px;
-            }
+        @media (max-width: 860px) {
             .hero {
                 grid-template-columns: 1fr;
                 text-align: center;
+                padding: 30px 20px 50px;
+            }
+            .hero-left {
+                display: none;
             }
             .hero-right {
                 display: none;
             }
             .hero-title {
-                font-size: 32px;
-            }
-            .hero-title::before {
-                display: none;
-            }
-            .hero-tag-container::before {
-                display: none;
+                font-size: 38px;
             }
             .hero-image-wrapper {
-                max-width: 280px;
-                height: 280px;
+                max-width: 320px;
+                height: 320px;
+                margin-bottom: -30px;
             }
             .hero-circle {
-                width: 220px;
-                height: 220px;
+                width: 280px;
+                height: 280px;
             }
-            #hero-model {
-                height: 300px;
+            .hero-person-img {
+                width: 300px;
+                height: 330px;
             }
-            .services-header {
+            .hero-buttons {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                border-radius: var(--radius-lg);
+                margin: 15px auto;
+                width: 95%;
+                padding: 12px 16px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-overlay.active {
+                display: block;
+            }
+
+            .services-header h2 {
+                font-size: 30px;
+            }
+            .services-grid-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .services-3d-wrapper {
+                order: -1;
+            }
+            #services-model {
+                max-width: 320px;
+                height: 280px;
+            }
+            .service-card {
+                padding: 20px;
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 15px;
             }
-            .services-description {
-                text-align: left;
-                max-width: 100%;
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
+            .service-card:hover {
+                transform: translateX(0) translateY(-4px);
             }
             .process-header {
                 flex-direction: column;
@@ -1217,7 +1554,6 @@
                 border-bottom: none;
                 padding-bottom: 0;
             }
-
             .showcase-section {
                 padding: 40px 0;
             }
@@ -1236,6 +1572,15 @@
             }
             .card-overlay {
                 padding: 20px;
+            }
+            .faq-question h4 {
+                font-size: 14px;
+            }
+            .faq-question {
+                padding: 16px 18px;
+            }
+            .faq-answer p {
+                font-size: 13px;
             }
         }
 
@@ -1267,19 +1612,36 @@
 
         @media (max-width: 480px) {
             .hero-title {
-                font-size: 26px;
+                font-size: 32px;
+            }
+            .hero-image-wrapper {
+                max-width: 280px;
+                height: 280px;
+                margin-bottom: -20px;
+            }
+            .hero-circle {
+                width: 250px;
+                height: 250px;
+            }
+            .hero-person-img {
+                width: 270px;
+                height: 300px;
             }
             .hero-buttons {
                 flex-direction: column;
                 width: 100%;
                 max-width: 250px;
+                padding: 8px;
             }
-            .btn-primary,
-            .btn-outline {
+            .btn-pill-primary,
+            .btn-pill-outline {
                 justify-content: center;
                 width: 100%;
             }
-
+            .navbar {
+                width: 98%;
+                padding: 10px 12px;
+            }
             .showcase-section {
                 padding: 20px 0;
             }
@@ -1310,6 +1672,17 @@
             .card-overlay {
                 padding: 16px;
             }
+            #services-model {
+                max-width: 280px;
+                height: 240px;
+            }
+            .faq-question h4 {
+                font-size: 13px;
+            }
+            .faq-question .faq-num {
+                font-size: 12px;
+                min-width: 26px;
+            }
         }
     </style>
 </head>
@@ -1325,63 +1698,85 @@
         </div>
 
         <ul class="nav-links">
-            <li class="nav-btn" data-i18n="nav_home">Início</li>
-            <li data-i18n="nav_services">Serviços</li>
-            <li data-i18n="nav_about">Sobre</li>
-            <li style="display:flex; align-items:center; gap:8px; color:var(--text-primary);">
-                <div class="logo-icon" style="background:var(--accent); color:var(--accent-text); border:none; width:24px; height:24px; font-size:10px;">PG</div>
-                PabloG.Dev
-            </li>
-            <li data-i18n="nav_process">Processo</li>
-            <li data-i18n="nav_contact">Contato</li>
+            <li class="nav-item" data-i18n="nav_home">Início</li>
+            <li class="nav-item" data-i18n="nav_services">Serviços</li>
+            <li class="nav-item" data-i18n="nav_about">Sobre</li>
+            <li class="nav-item nav-btn" data-i18n="nav_contact">Contato</li>
             <li>
                 <div class="control-group">
-                    <!-- Language Selector -->
                     <div class="lang-selector">
                         <button class="lang-btn active" data-lang="pt">PT</button>
                         <button class="lang-btn" data-lang="es">ES</button>
                         <button class="lang-btn" data-lang="en">EN</button>
                     </div>
-                    <!-- Theme Toggle -->
-                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
-                        🌙
-                    </button>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">🌙</button>
                 </div>
             </li>
         </ul>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
     </nav>
 
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="nav-mobile" id="navMobile">
+        <button class="close-menu" id="closeMenu">✕</button>
+        <div class="mobile-logo">
+            <div class="logo-icon">PG</div>
+            <div class="logo-text">PabloG.Dev</div>
+        </div>
+        <ul class="mobile-nav-links">
+            <li class="nav-item" data-i18n="nav_home">Início</li>
+            <li class="nav-item" data-i18n="nav_services">Serviços</li>
+            <li class="nav-item" data-i18n="nav_about">Sobre</li>
+            <li class="nav-item" data-i18n="nav_process">Processo</li>
+            <li class="nav-item nav-btn" data-i18n="nav_contact">Contato</li>
+        </ul>
+        <div class="mobile-controls">
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="pt">PT</button>
+                <button class="lang-btn" data-lang="es">ES</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <button class="theme-toggle" id="themeToggleMobile" aria-label="Alternar tema">🌙</button>
+        </div>
+    </div>
+
     <!-- =========================================================
-       HERO SECTION
+       HERO SECTION - VISUAL NOVO, TEXTO CORRIGIDO
        ========================================================= -->
     <header class="hero container">
         <div class="hero-left">
-            <p data-i18n="hero_subtext">Transformo ideias em soluções digitais que realmente funcionam. Código limpo, entrega no prazo e suporte que não some.</p>
+            <p data-i18n="hero_subtext">Crio sites, sistemas e integrações com WhatsApp que organizam seu negócio e geram vendas reais. Código limpo e suporte que não acaba.</p>
         </div>
 
         <div class="hero-center">
-            <div class="hero-tag-container">
-                <div class="hero-tag" data-i18n="hero_tag">Presença online</div>
+            <div class="hero-tag-wrapper">
+                <div class="hero-tag" data-i18n="hero_tag">Solução Digital</div>
             </div>
 
-            <h1 class="hero-title" data-i18n="hero_title">Soluções digitais<br>para <span>seu negócio</span></h1>
+            <h1 class="hero-title" data-i18n="hero_title">Sites e Sistemas<br>que <span>vendem</span> pra você</h1>
 
             <div class="hero-image-wrapper">
                 <div class="hero-circle"></div>
-                <!-- Container do Modelo 3D GLB - Carregado com Lazy Loading -->
-                <div id="hero-model"></div>
+                <!-- Substitua pelo seu link de imagem com fundo transparente -->
+                <img 
+                src="image.png"
+                alt="Profissional de tecnologia"
+                class="hero-person-img"
+                />
             </div>
 
             <div class="hero-buttons">
-                <a href="#" class="btn-primary" data-i18n="hero_btn_whatsapp">Falar no WhatsApp &rarr;</a>
-                <a href="#" class="btn-outline" data-i18n="hero_btn_diagnostic">Diagnóstico grátis</a>
+                <a href="#" class="btn-pill-primary" data-i18n="hero_btn_portfolio">Ver Projetos ↗</a>
+                <a href="#" class="btn-pill-outline" data-i18n="hero_btn_hire">Falar comigo</a>
             </div>
         </div>
 
         <div class="hero-right">
-            <div class="icon-box">🚀</div>
-            <h2 data-i18n="hero_agile">Ágil</h2>
-            <p data-i18n="hero_agile_sub">Entregas rápidas</p>
+            <div class="hero-stars">★★★★★</div>
+            <h2 data-i18n="hero_exp">300+</h2>
+            <p data-i18n="hero_exp_sub">Projetos Entregues</p>
         </div>
     </header>
 
@@ -1391,33 +1786,41 @@
     <section class="services-section">
         <div class="services-container container">
             <div class="services-header">
-                <div class="services-title">
-                    <h3 data-i18n="services_subtitle">O QUE FAÇO</h3>
-                    <h2 data-i18n="services_title">Soluções Digitais</h2>
-                </div>
-                <div class="services-description" data-i18n="services_desc">
-                    Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.
-                </div>
+                <h3 data-i18n="services_subtitle">O QUE FAÇO</h3>
+                <h2 data-i18n="services_title">Soluções Digitais</h2>
+                <p data-i18n="services_desc">Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.</p>
             </div>
 
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon-box">🌐</div>
-                    <h4 data-i18n="service_1_title">Sites que Passam Confiança</h4>
-                    <p data-i18n="service_1_desc">Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.</p>
-                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+            <div class="services-grid-wrapper">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon-box">🌐</div>
+                        <div class="service-content">
+                            <h4 data-i18n="service_1_title">Sites que Passam Confiança</h4>
+                            <p data-i18n="service_1_desc">Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.</p>
+                            <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-box">📊</div>
+                        <div class="service-content">
+                            <h4 data-i18n="service_2_title">Sistemas Personalizados</h4>
+                            <p data-i18n="service_2_desc">Painéis sob medida para controlar clientes, pedidos, reservas, serviços e informações importantes. Mais produtividade e dados organizados.</p>
+                            <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-box">📅</div>
+                        <div class="service-content">
+                            <h4 data-i18n="service_3_title">Agendamentos Online</h4>
+                            <p data-i18n="service_3_desc">Uma experiência simples para o cliente escolher horário e enviar os dados. Integração automática com WhatsApp. Ideal para serviços.</p>
+                            <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon-box">📊</div>
-                    <h4 data-i18n="service_2_title">Sistemas Personalizados</h4>
-                    <p data-i18n="service_2_desc">Painéis sob medida para controlar clientes, pedidos, reservas, serviços e informações importantes. Mais produtividade e dados organizados.</p>
-                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon-box">📅</div>
-                    <h4 data-i18n="service_3_title">Agendamentos Online</h4>
-                    <p data-i18n="service_3_desc">Uma experiência simples para o cliente escolher horário e enviar os dados. Integração automática com WhatsApp. Ideal para serviços.</p>
-                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+
+                <div class="services-3d-wrapper">
+                    <div id="services-model"></div>
                 </div>
             </div>
         </div>
@@ -1434,9 +1837,7 @@
             </div>
 
             <div class="showcase-grid">
-
-                <!-- 1. Casamentos & Eventos -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/casamento-site-exemplo/', '_blank')" aria-label="Visualizar Casamentos & Eventos">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/casamento-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1447,16 +1848,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_1_name">Casamentos & Eventos</h3>
                                 <p class="overlay-description" data-i18n="project_1_desc">Sites elegantes para cerimônias e celebrações</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 2. Moda e Vestuário -->
-                <div class="showcase-card" onclick="window.open('https://roupas-ateller.vercel.app/', '_blank')" aria-label="Visualizar Moda e Vestuário">
+                <div class="showcase-card" onclick="window.open('https://roupas-ateller.vercel.app/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1467,16 +1865,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_2_name">Moda e Vestuário</h3>
                                 <p class="overlay-description" data-i18n="project_2_desc">Catálogos e lojas para marcas de moda</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. Alimentação e Docerias -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/donuts-site-exemplo/', '_blank')" aria-label="Visualizar Alimentação e Docerias">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/donuts-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1487,16 +1882,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_3_name">Alimentação e Docerias</h3>
                                 <p class="overlay-description" data-i18n="project_3_desc">Cardápios atrativos para restaurantes e confeitarias</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. Saúde e Bem-Estar -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/projeto-drbruno/', '_blank')" aria-label="Visualizar Saúde e Bem-Estar">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/projeto-drbruno/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1507,16 +1899,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_4_name">Saúde e Bem-Estar</h3>
                                 <p class="overlay-description" data-i18n="project_4_desc">Páginas profissionais para médicos e clínicas</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 5. E-commerce Kushi -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/ecommerce-kushi/', '_blank')" aria-label="Visualizar E-commerce de Moda">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/ecommerce-kushi/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1527,16 +1916,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_5_name">E-commerce Kushi</h3>
                                 <p class="overlay-description" data-i18n="project_5_desc">Lojas virtuais completas, modernas e responsivas</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 6. Imobiliárias e Corretores -->
-                <div class="showcase-card" onclick="window.open('https://sistema-web-imobiliaria.vercel.app/', '_blank')" aria-label="Visualizar Imobiliárias">
+                <div class="showcase-card" onclick="window.open('https://sistema-web-imobiliaria.vercel.app/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1547,16 +1933,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_6_name">Imobiliárias e Corretores</h3>
                                 <p class="overlay-description" data-i18n="project_6_desc">Portais imobiliários com busca avançada de imóveis</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 7. Chilliz - Sorvetes Artesanais -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/sorvete-site-exemplo/', '_blank')" aria-label="Visualizar Chilliz Sorvetes">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/sorvete-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1567,16 +1950,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_7_name">Chilliz - Sorvetes</h3>
                                 <p class="overlay-description" data-i18n="project_7_desc">Página para marcas de sorveteria com design vibrante</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 8. Yoga e Qualidade de Vida -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/yoga-site-exemplo/', '_blank')" aria-label="Visualizar Yoga">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/yoga-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1587,16 +1967,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_8_name">Yoga e Qualidade de Vida</h3>
                                 <p class="overlay-description" data-i18n="project_8_desc">Plataformas para práticas, meditação e bem-estar</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 9. Virtz - Moda Streetwear -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/virtz-site-exemplo/', '_blank')" aria-label="Visualizar Virtz">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/virtz-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1607,16 +1984,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_9_name">Virtz - Streetwear</h3>
                                 <p class="overlay-description" data-i18n="project_9_desc">Loja virtual de roupas com design moderno e destacado</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 10. Barbearias e Salões -->
-                <div class="showcase-card" onclick="window.open('https://agendamento-de-barbearia-virid.vercel.app/', '_blank')" aria-label="Visualizar Barbearias">
+                <div class="showcase-card" onclick="window.open('https://agendamento-de-barbearia-virid.vercel.app/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1627,16 +2001,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_10_name">Barbearias e Salões</h3>
                                 <p class="overlay-description" data-i18n="project_10_desc">Agendamentos e portfólios para profissionais da beleza</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 11. Avora Mart - E-commerce Premium -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/fruit-site-exemplo/', '_blank')" aria-label="Visualizar Avora Mart">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/fruit-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1647,16 +2018,13 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_11_name">Avora Mart - Premium</h3>
                                 <p class="overlay-description" data-i18n="project_11_desc">UI Concept de e-commerce moderno com design premium</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 12. MUSE Hair Atelier -->
-                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/muse-site-exemplo/', '_blank')" aria-label="Visualizar MUSE Hair">
+                <div class="showcase-card" onclick="window.open('https://pablog-7.github.io/muse-site-exemplo/', '_blank')">
                     <div class="card">
                         <div class="card-placeholder">📷 Sua imagem aqui</div>
                         <div class="card-overlay">
@@ -1667,14 +2035,11 @@
                                 </div>
                                 <h3 class="overlay-title" data-i18n="project_12_name">MUSE Hair Atelier</h3>
                                 <p class="overlay-description" data-i18n="project_12_desc">Design clean, agendamento integrado e dashboard administrativo</p>
-                                <div class="card-link" data-i18n="card_link">
-                                    👁 Visualizar Template
-                                </div>
+                                <div class="card-link" data-i18n="card_link">👁 Visualizar Template</div>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -1773,33 +2138,86 @@
 
             <div class="faq-grid">
                 <div class="faq-item">
-                    <span class="faq-num">01</span>
-                    <h4 data-i18n="faq_1">Quanto custa um site?</h4>
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <div class="faq-left">
+                            <span class="faq-num">01</span>
+                            <h4 data-i18n="faq_1">Quanto custa um site?</h4>
+                        </div>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cada projeto é único, então o valor varia de acordo com a complexidade e funcionalidades. Faço um orçamento personalizado após entender suas necessidades. Entre em contato para uma análise gratuita.</p>
+                    </div>
                 </div>
+
                 <div class="faq-item">
-                    <span class="faq-num">02</span>
-                    <h4 data-i18n="faq_2">Quanto tempo leva para o projeto ficar pronto?</h4>
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <div class="faq-left">
+                            <span class="faq-num">02</span>
+                            <h4 data-i18n="faq_2">Quanto tempo leva para o projeto ficar pronto?</h4>
+                        </div>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O prazo médio é de 10 a 30 dias, dependendo da complexidade do projeto. Sites institucionais simples ficam prontos em até 10 dias úteis. Sistemas mais complexos podem levar de 20 a 30 dias.</p>
+                    </div>
                 </div>
+
                 <div class="faq-item">
-                    <span class="faq-num">03</span>
-                    <h4 data-i18n="faq_3">O site funciona em celular e computador?</h4>
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <div class="faq-left">
+                            <span class="faq-num">03</span>
+                            <h4 data-i18n="faq_3">O site funciona em celular e computador?</h4>
+                        </div>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Todos os sites são 100% responsivos, ou seja, se adaptam automaticamente a qualquer tamanho de tela: celular, tablet, notebook ou desktop. Garantindo a melhor experiência para todos os usuários.</p>
+                    </div>
                 </div>
+
                 <div class="faq-item">
-                    <span class="faq-num">04</span>
-                    <h4 data-i18n="faq_4">Depois da entrega, você oferece suporte?</h4>
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <div class="faq-left">
+                            <span class="faq-num">04</span>
+                            <h4 data-i18n="faq_4">Depois da entrega, você oferece suporte?</h4>
+                        </div>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Com certeza! Ofereço suporte contínuo para ajustes, correções e dúvidas. Além disso, disponibilizo manutenção preventiva e atualizações para garantir que seu site esteja sempre seguro e funcionando perfeitamente.</p>
+                    </div>
                 </div>
+
                 <div class="faq-item">
-                    <span class="faq-num">05</span>
-                    <h4 data-i18n="faq_5">Você também desenvolve sistemas personalizados?</h4>
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <div class="faq-left">
+                            <span class="faq-num">05</span>
+                            <h4 data-i18n="faq_5">Você também desenvolve sistemas personalizados?</h4>
+                        </div>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Desenvolvo sistemas sob medida para gerenciar clientes, estoque, agendamentos, finanças e muito mais. Tudo integrado com WhatsApp e com uma interface intuitiva para facilitar o dia a dia do seu negócio.</p>
+                    </div>
                 </div>
+
                 <div class="faq-item">
-                    <span class="faq-num">06</span>
-                    <h4 data-i18n="faq_6">Meu site aparecerá no Google?</h4>
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <div class="faq-left">
+                            <span class="faq-num">06</span>
+                            <h4 data-i18n="faq_6">Meu site aparecerá no Google?</h4>
+                        </div>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Os sites são otimizados para SEO (Search Engine Optimization), com estrutura adequada, meta tags e carregamento rápido. Isso aumenta as chances de seu site aparecer nos resultados de busca do Google e outros mecanismos.</p>
+                    </div>
                 </div>
             </div>
 
             <div class="faq-cta">
-                <p style="margin-bottom: 15px;" data-i18n="faq_cta_text">Ainda tem dúvidas? Fale comigo no WhatsApp</p>
+                <p data-i18n="faq_cta_text">Ainda tem dúvidas? Fale comigo no WhatsApp</p>
                 <a href="#" class="btn-primary" style="display: inline-flex;" data-i18n="faq_cta_btn">Falar agora &rarr;</a>
             </div>
         </div>
@@ -1875,7 +2293,7 @@
     </footer>
 
     <!-- =========================================================
-       THREE.JS - MODELO 3D GLB COM LAZY LOADING
+       THREE.JS - MODELO 3D GLB (SERVIÇOS)
        ========================================================= -->
     <script type="importmap">
         {
@@ -1887,46 +2305,36 @@
     </script>
 
     <script type="module">
-        // =========================================================
-        // LAZY LOADING DO THREE.JS - Carrega apenas quando a Hero entra na tela
-        // =========================================================
-        const heroModelContainer = document.getElementById('hero-model');
+        const servicesModelContainer = document.getElementById('services-model');
 
-        // Função para carregar o Three.js e o modelo
-        async function loadThreeJs() {
-            // Importa o Three.js e o GLTFLoader dinamicamente
+        async function loadServicesModel() {
             const THREE = await import('three');
             const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 
-            // Cena
             const scene = new THREE.Scene();
 
-            // Câmera - posicionada mais perto e com leveza
             const camera = new THREE.PerspectiveCamera(
                 45,
-                heroModelContainer.clientWidth / heroModelContainer.clientHeight,
+                servicesModelContainer.clientWidth / servicesModelContainer.clientHeight,
                 0.1,
                 1000
             );
-            camera.position.set(0, 1, 3);
+            camera.position.set(0, 1.5, 3.5);
             camera.lookAt(0, 0, 0);
 
-            // Renderer - ANTIALIAS DESATIVADO para melhor performance
             const renderer = new THREE.WebGLRenderer({
                 alpha: true,
-                antialias: false // ← DESATIVADO para melhor performance
+                antialias: false
             });
 
             renderer.setSize(
-                heroModelContainer.clientWidth,
-                heroModelContainer.clientHeight
+                servicesModelContainer.clientWidth,
+                servicesModelContainer.clientHeight
             );
-            // PixelRatio reduzido para melhor performance
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-            heroModelContainer.appendChild(renderer.domElement);
+            servicesModelContainer.appendChild(renderer.domElement);
 
-            // Luzes
             const ambient = new THREE.AmbientLight(0xffffff, 2);
             scene.add(ambient);
 
@@ -1934,7 +2342,6 @@
             directional.position.set(5, 5, 5);
             scene.add(directional);
 
-            // Carregar modelo GLB com animações
             const loader = new GLTFLoader();
 
             loader.load(
@@ -1967,7 +2374,7 @@
                 undefined,
                 function(error) {
                     console.error('Erro ao carregar o modelo 3D:', error);
-                    heroModelContainer.innerHTML = `
+                    servicesModelContainer.innerHTML = `
                         <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
                             ⚠️ Modelo 3D não encontrado.<br>
                             Coloque o arquivo <strong>Untitled.glb</strong><br>
@@ -1977,59 +2384,77 @@
                 }
             );
 
-            // Ajustar ao redimensionar
             window.addEventListener('resize', () => {
-                camera.aspect = heroModelContainer.clientWidth / heroModelContainer.clientHeight;
+                const width = servicesModelContainer.clientWidth;
+                const height = servicesModelContainer.clientHeight;
+                camera.aspect = width / height;
                 camera.updateProjectionMatrix();
-                renderer.setSize(heroModelContainer.clientWidth, heroModelContainer.clientHeight);
+                renderer.setSize(width, height);
             });
         }
 
-        // =========================================================
-        // INTERSECTION OBSERVER - Carrega o Three.js quando a Hero aparece
-        // =========================================================
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Carrega o Three.js apenas quando o elemento entra na tela
-                    loadThreeJs();
-                    // Para de observar após carregar
-                    observer.disconnect();
-                }
-            });
-        }, {
-            rootMargin: '200px' // Começa a carregar um pouco antes de entrar na tela
-        });
-
-        observer.observe(heroModelContainer);
+        loadServicesModel();
     </script>
 
     <!-- =========================================================
-       JAVASCRIPT (TROCA DE TEMA & IDIOMA)
+       JAVASCRIPT
        ========================================================= -->
     <script>
-        // --- Sistema de Tema (Dark/Light) ---
+        // --- Tema ---
         const themeToggle = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
         const htmlElement = document.documentElement;
 
         const currentTheme = localStorage.getItem('theme') || 'dark';
         htmlElement.setAttribute('data-theme', currentTheme);
         updateIcon(currentTheme);
 
-        themeToggle.addEventListener('click', () => {
+        function updateIcon(theme) {
+            const icon = theme === 'dark' ? '🌙' : '☀️';
+            themeToggle.textContent = icon;
+            if (themeToggleMobile) themeToggleMobile.textContent = icon;
+        }
+
+        function toggleTheme() {
             let theme = htmlElement.getAttribute('data-theme');
             let newTheme = theme === 'dark' ? 'light' : 'dark';
-
             htmlElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             updateIcon(newTheme);
-        });
-
-        function updateIcon(theme) {
-            themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
         }
 
-        // --- Sistema Multilíngue (PT, ES, EN) ---
+        themeToggle.addEventListener('click', toggleTheme);
+        if (themeToggleMobile) {
+            themeToggleMobile.addEventListener('click', toggleTheme);
+        }
+
+        // --- Menu Mobile ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navOverlay = document.getElementById('navOverlay');
+        const navMobile = document.getElementById('navMobile');
+        const closeMenu = document.getElementById('closeMenu');
+
+        function openMenu() {
+            navMobile.classList.add('active');
+            navOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenuFn() {
+            navMobile.classList.remove('active');
+            navOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        closeMenu.addEventListener('click', closeMenuFn);
+        navOverlay.addEventListener('click', closeMenuFn);
+
+        document.querySelectorAll('.mobile-nav-links .nav-item').forEach(item => {
+            item.addEventListener('click', closeMenuFn);
+        });
+
+        // --- Idioma ---
         const translations = {
             pt: {
                 nav_home: "Início",
@@ -2037,13 +2462,13 @@
                 nav_about: "Sobre",
                 nav_process: "Processo",
                 nav_contact: "Contato",
-                hero_subtext: "Transformo ideias em soluções digitais que realmente funcionam. Código limpo, entrega no prazo e suporte que não some.",
-                hero_tag: "Presença online",
-                hero_title: "Soluções digitais<br>para <span>seu negócio</span>",
-                hero_btn_whatsapp: "Falar no WhatsApp &rarr;",
-                hero_btn_diagnostic: "Diagnóstico grátis",
-                hero_agile: "Ágil",
-                hero_agile_sub: "Entregas rápidas",
+                hero_subtext: "Crio sites, sistemas e integrações com WhatsApp que organizam seu negócio e geram vendas reais. Código limpo e suporte que não acaba.",
+                hero_tag: "Solução Digital",
+                hero_title: "Sites e Sistemas<br>que <span>vendem</span> pra você",
+                hero_btn_portfolio: "Ver Projetos ↗",
+                hero_btn_hire: "Falar comigo",
+                hero_exp: "300+",
+                hero_exp_sub: "Projetos Entregues",
                 services_subtitle: "O QUE FAÇO",
                 services_title: "Soluções Digitais",
                 services_desc: "Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.",
@@ -2139,13 +2564,13 @@
                 nav_about: "Sobre mí",
                 nav_process: "Proceso",
                 nav_contact: "Contacto",
-                hero_subtext: "Transformo ideas en soluciones digitales que realmente funcionan. Código limpio, entrega a tiempo y soporte que no desaparece.",
-                hero_tag: "Presencia online",
-                hero_title: "Soluciones digitales<br>para <span>tu negocio</span>",
-                hero_btn_whatsapp: "Hablar por WhatsApp &rarr;",
-                hero_btn_diagnostic: "Diagnóstico gratis",
-                hero_agile: "Ágil",
-                hero_agile_sub: "Entregas rápidas",
+                hero_subtext: "Creo sitios web, sistemas e integraciones con WhatsApp que organizan tu negocio y generan ventas reales. Código limpio y soporte que no termina.",
+                hero_tag: "Solución Digital",
+                hero_title: "Sitios y Sistemas<br>que <span>venden</span> por ti",
+                hero_btn_portfolio: "Ver Proyectos ↗",
+                hero_btn_hire: "Habla conmigo",
+                hero_exp: "300+",
+                hero_exp_sub: "Proyectos Entregados",
                 services_subtitle: "LO QUE HAGO",
                 services_title: "Soluciones Digitales",
                 services_desc: "Sitios modernos, sistemas de gestión e integración con WhatsApp. Todo para profesionalizar tu marca y vender más.",
@@ -2241,13 +2666,13 @@
                 nav_about: "About",
                 nav_process: "Process",
                 nav_contact: "Contact",
-                hero_subtext: "I turn ideas into digital solutions that actually work. Clean code, on-time delivery, and support that doesn't disappear.",
-                hero_tag: "Online Presence",
-                hero_title: "Digital solutions<br>for <span>your business</span>",
-                hero_btn_whatsapp: "Talk on WhatsApp &rarr;",
-                hero_btn_diagnostic: "Free Diagnosis",
-                hero_agile: "Agile",
-                hero_agile_sub: "Fast Deliveries",
+                hero_subtext: "I create websites, systems, and WhatsApp integrations that organize your business and generate real sales. Clean code and support that never ends.",
+                hero_tag: "Digital Solution",
+                hero_title: "Websites & Systems<br>that <span>sell</span> for you",
+                hero_btn_portfolio: "View Projects ↗",
+                hero_btn_hire: "Talk to me",
+                hero_exp: "300+",
+                hero_exp_sub: "Projects Delivered",
                 services_subtitle: "WHAT I DO",
                 services_title: "Digital Solutions",
                 services_desc: "Modern websites, management systems, and WhatsApp integration. Everything to professionalize your brand and sell more.",
@@ -2342,37 +2767,49 @@
         const langButtons = document.querySelectorAll('.lang-btn');
 
         function setLanguage(lang) {
-            // Update active state of buttons
             langButtons.forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
 
-            // Get translation object
             const t = translations[lang];
             if (!t) return;
 
-            // Update all elements with data-i18n
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (t[key] !== undefined) {
-                    el.innerHTML = t[key]; // Use innerHTML to allow <br> tags
+                    el.innerHTML = t[key];
                 }
             });
 
-            // Save preference
             localStorage.setItem('lang', lang);
         }
 
-        // Load saved language or default to 'pt'
         const savedLang = localStorage.getItem('lang') || 'pt';
         setLanguage(savedLang);
 
-        // Add click events to language buttons
         langButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 setLanguage(btn.dataset.lang);
             });
         });
+
+        // --- FAQ Accordion ---
+        function toggleFaq(element) {
+            const parent = element.closest('.faq-item');
+            const isActive = parent.classList.contains('active');
+
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== parent) {
+                    item.classList.remove('active');
+                }
+            });
+
+            if (isActive) {
+                parent.classList.remove('active');
+            } else {
+                parent.classList.add('active');
+            }
+        }
     </script>
 
 </body>
