@@ -681,37 +681,36 @@
         }
 
         /* =========================================================
-           SERVICES SECTION
+           SERVICES SECTION (NOVO VISUAL GLASSMORPHISM)
            ========================================================= */
         .services-section {
-            background-color: var(--bg-secondary);
+            background-color: var(--bg-primary);
             padding: 80px 20px 100px;
             position: relative;
-            overflow: hidden;
         }
 
-        .services-section::before {
-            content: '';
+        /* Fundo com elementos abstratos laranja/amarelo */
+        .services-bg-glow-1 {
             position: absolute;
-            top: -200px;
-            right: -200px;
+            top: -150px;
+            right: -150px;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(243, 195, 22, 0.05) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.15) 0%, transparent 65%);
             border-radius: 50%;
             z-index: 0;
+            pointer-events: none;
         }
-
-        .services-section::after {
-            content: '';
+        .services-bg-glow-2 {
             position: absolute;
             bottom: -100px;
             left: -100px;
             width: 400px;
             height: 400px;
-            background: radial-gradient(circle, rgba(243, 195, 22, 0.04) 0%, transparent 60%);
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.1) 0%, transparent 60%);
             border-radius: 50%;
             z-index: 0;
+            pointer-events: none;
         }
 
         .services-container {
@@ -720,118 +719,117 @@
         }
 
         .services-header {
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
             margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
-        .services-header h3 {
+        .services-header-left h3 {
             color: var(--accent);
             font-size: 14px;
             font-weight: 500;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
-        .services-header h2 {
+        .services-header-left h2 {
             font-size: 38px;
             font-weight: 700;
-            margin-bottom: 15px;
+            margin: 0;
         }
 
-        .services-header p {
+        .services-header-right {
             color: var(--text-secondary);
-            font-size: 16px;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-
-        .services-grid-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 450px;
+            text-align: right;
         }
 
         .services-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
         }
 
         .service-card {
-            background: var(--surface);
-            padding: 28px 30px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: var(--radius-md);
-            border: 1px solid var(--border);
+            padding: 30px;
             transition: all var(--transition);
             position: relative;
             overflow: hidden;
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
 
         .service-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--accent);
-            opacity: 0;
+            inset: 0;
+            border-radius: var(--radius-md);
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(243, 195, 22, 0.3), transparent 50%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
             transition: opacity var(--transition);
         }
 
         .service-card:hover {
-            border-color: var(--border-accent);
-            transform: translateX(8px);
-            box-shadow: var(--shadow-md);
-            background: var(--surface-hover);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
 
         .service-card:hover::before {
             opacity: 1;
+            background: linear-gradient(135deg, var(--accent), transparent 50%);
         }
 
-        .service-icon-box {
-            width: 50px;
-            height: 50px;
-            min-width: 50px;
+        /* Ícone com fundo circular */
+        .service-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
             background: var(--accent-soft);
-            border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent);
-            font-size: 24px;
+            font-size: 22px;
+            margin-bottom: 15px;
             transition: all var(--transition);
         }
 
-        .service-card:hover .service-icon-box {
+        .service-card:hover .service-icon-wrapper {
             background: var(--accent);
             color: var(--accent-text);
             transform: scale(1.05);
+            box-shadow: var(--shadow-accent);
         }
 
-        .service-content {
-            flex: 1;
-        }
-
-        .service-content h4 {
+        .service-card h4 {
             font-size: 17px;
             font-weight: 600;
             margin-bottom: 8px;
             color: var(--text-primary);
         }
 
-        .service-content p {
+        .service-card p {
             font-size: 13px;
             color: var(--text-muted);
             line-height: 1.6;
-            margin-bottom: 0;
+            margin-bottom: 20px;
         }
 
         .service-link {
@@ -839,47 +837,13 @@
             color: var(--accent);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            margin-top: 12px;
+            gap: 8px;
             font-weight: 500;
             transition: gap var(--transition);
         }
 
         .service-link:hover {
-            gap: 12px;
-        }
-
-        .services-3d-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 400px;
-            background: var(--surface-glass);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            padding: 20px;
-            position: relative;
-        }
-
-        .services-3d-wrapper::after {
-            content: '✨';
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 28px;
-            opacity: 0.5;
-        }
-
-        #services-model {
-            width: 100%;
-            max-width: 450px;
-            height: 400px;
-            position: relative;
-        }
-
-        #services-model canvas {
-            width: 100% !important;
-            height: 100% !important;
+            gap: 14px;
         }
 
         /* =========================================================
@@ -1066,151 +1030,238 @@
         }
 
         /* =========================================================
-           ABOUT SECTION
+           ABOUT SECTION (COM O MODELO 3D GLB)
            ========================================================= */
         .about-section {
-            background-color: var(--bg-primary);
-            padding: 90px 20px;
+            background-color: var(--bg-secondary);
+            padding: 80px 20px 100px;
+            position: relative;
+            overflow: hidden;
         }
+
+        .about-bg-glow {
+            position: absolute;
+            top: 50%;
+            left: -200px;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(243, 195, 22, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
         .about-container {
+            position: relative;
+            z-index: 1;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 50px;
             align-items: center;
         }
+
         .about-left h3 {
             color: var(--accent);
             font-size: 14px;
             font-weight: 500;
-            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
         }
+
         .about-left h2 {
-            font-size: 34px;
-            font-weight: 600;
-            margin-bottom: 10px;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
         }
+
         .about-left p {
             color: var(--text-secondary);
-            line-height: 1.6;
+            line-height: 1.7;
             margin-bottom: 20px;
+            font-size: 15px;
         }
+
         .about-tags {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
+
         .about-tags span {
             background: var(--surface);
             border: 1px solid var(--border);
-            padding: 5px 15px;
+            padding: 6px 18px;
             border-radius: var(--radius-full);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 500;
             color: var(--text-secondary);
         }
-        .about-right {
-            background: var(--surface);
-            border-radius: var(--radius-md);
-            padding: 40px;
-            text-align: center;
+
+        /* Container 3D na direita */
+        .about-3d-wrapper {
+            width: 100%;
+            height: 450px;
+            background: var(--surface-glass);
+            border-radius: var(--radius-lg);
             border: 1px solid var(--border);
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
-        .about-right h3 {
-            color: var(--accent);
-            font-size: 24px;
-            margin-bottom: 10px;
+
+        .about-3d-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(243, 195, 22, 0.03) 60deg, transparent 120deg, rgba(243, 195, 22, 0.03) 180deg, transparent 240deg, rgba(243, 195, 22, 0.03) 300deg, transparent 360deg);
+            animation: rotateBorder 20s linear infinite;
+            pointer-events: none;
+            border-radius: var(--radius-lg);
         }
-        .about-right p {
-            font-size: 14px;
-            color: var(--text-muted);
+
+        @keyframes rotateBorder {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        #about-model {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        #about-model canvas {
+            width: 100% !important;
+            height: 100% !important;
         }
 
         /* =========================================================
-           PROCESS SECTION
+           PROCESS SECTION (VISUAL LINHA DO TEMPO)
            ========================================================= */
         .process-section {
             background-color: var(--bg-primary);
-            padding: 90px 20px;
+            padding: 90px 20px 120px;
         }
+        
         .process-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: flex-end;
             margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
         .process-left h3 {
             color: var(--accent);
             font-size: 14px;
             font-weight: 500;
-            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
         }
 
         .process-left h2 {
-            font-size: 34px;
-            font-weight: 600;
+            font-size: 38px;
+            font-weight: 700;
+            margin: 0;
         }
 
         .process-right {
             color: var(--text-secondary);
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.6;
             max-width: 450px;
             text-align: right;
         }
 
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+        .process-steps-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 10px;
+        }
+
+        /* Linha pontilhada conectando as etapas */
+        .process-steps-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background-image: radial-gradient(circle, var(--border-accent) 2px, transparent 2px);
+            background-size: 12px 2px;
+            background-position: center;
+            background-repeat: repeat-x;
+            z-index: 0;
+            opacity: 0.6;
         }
 
         .step-item {
             display: flex;
             flex-direction: column;
-            background: var(--surface);
-            padding: 30px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
-        }
-        .step-item:hover {
-            border-color: var(--border-accent);
-            transform: translateY(-5px);
-            background: var(--surface-hover);
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 180px;
+            flex: 1;
+            padding: 0 10px;
         }
 
         .step-circle {
-            width: 60px;
-            height: 60px;
-            background-color: var(--accent-soft);
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent);
-            font-size: 24px;
+            font-size: 22px;
             margin-bottom: 15px;
+            transition: all var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        .step-item .step-num {
+        .step-item:hover .step-circle {
+            background: var(--accent-soft);
+            border-color: var(--border-accent);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-accent);
+        }
+
+        .step-num {
             color: var(--accent);
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 5px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
         }
 
         .step-item h4 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            color: var(--text-primary);
         }
 
         .step-item p {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-muted);
             line-height: 1.5;
+            margin: 0;
         }
 
         /* =========================================================
@@ -1638,33 +1689,50 @@
                 height: 9px;
             }
 
-            .footer-container {
-                gap: 40px;
-                padding: 0 20px 50px;
-            }
-            .footer-contacts {
-                gap: 18px;
-            }
-
-            .services-grid-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .services-3d-wrapper {
-                order: -1;
-            }
-            #services-model {
-                max-width: 400px;
-                height: 350px;
-            }
-            .process-steps {
+            .services-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            .services-header {
+                flex-direction: column;
+            }
+            .services-header-right {
+                text-align: left;
+                max-width: 100%;
+            }
+
             .about-container {
                 grid-template-columns: 1fr;
                 text-align: center;
             }
             .about-tags {
                 justify-content: center;
+            }
+            .about-3d-wrapper {
+                height: 350px;
+            }
+            .about-left h3, .about-left h2 {
+                text-align: center;
+            }
+
+            .process-steps-wrapper {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 40px 20px;
+            }
+            .process-steps-wrapper::before {
+                display: none; /* Some a linha pontilhada no tablet */
+            }
+            .step-item {
+                max-width: 180px;
+                flex: 0 0 45%;
+            }
+
+            .footer-container {
+                gap: 40px;
+                padding: 0 20px 50px;
+            }
+            .footer-contacts {
+                gap: 18px;
             }
             .showcase-grid {
                 gap: 24px;
@@ -1783,6 +1851,26 @@
                 gap: 8px;
             }
 
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            .about-3d-wrapper {
+                height: 300px;
+            }
+
+            .process-steps-wrapper {
+                gap: 30px 15px;
+            }
+            .step-item {
+                flex: 0 0 100%;
+                max-width: 300px;
+            }
+
             .footer-section {
                 padding: 50px 0 0 0;
             }
@@ -1801,62 +1889,6 @@
                 padding: 20px 22px;
             }
 
-            .services-header h2 {
-                font-size: 30px;
-            }
-            .services-grid-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .services-3d-wrapper {
-                order: -1;
-            }
-            #services-model {
-                max-width: 320px;
-                height: 280px;
-            }
-            .service-card {
-                padding: 20px;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .service-card:hover {
-                transform: translateX(0) translateY(-4px);
-            }
-            .process-header {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .process-right {
-                text-align: left;
-                max-width: 100%;
-            }
-            .process-steps {
-                grid-template-columns: 1fr;
-            }
-            .faq-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            .faq-grid {
-                grid-template-columns: 1fr;
-            }
-            .stats-container {
-                flex-direction: column;
-                gap: 30px;
-                padding: 40px 20px;
-            }
-            .stat-item {
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-                padding-bottom: 20px;
-                width: 100%;
-                justify-content: center;
-            }
-            .stat-item:last-child {
-                border-bottom: none;
-                padding-bottom: 0;
-            }
             .showcase-section {
                 padding: 40px 0;
             }
@@ -1876,6 +1908,14 @@
             .card-overlay {
                 padding: 20px;
             }
+            .faq-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
             .faq-question h4 {
                 font-size: 14px;
             }
@@ -1884,6 +1924,23 @@
             }
             .faq-answer p {
                 font-size: 13px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 30px;
+                padding: 40px 20px;
+            }
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
             }
         }
 
@@ -1908,6 +1965,13 @@
                 width: 7px;
                 height: 7px;
                 gap: 7px;
+            }
+
+            .about-3d-wrapper {
+                height: 280px;
+            }
+            .about-left h2 {
+                font-size: 30px;
             }
 
             .footer-container {
@@ -1949,6 +2013,18 @@
             .card-overlay {
                 padding: 24px;
             }
+            
+            .process-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .process-right {
+                text-align: left;
+                max-width: 100%;
+            }
+            .process-left h2 {
+                font-size: 30px;
+            }
         }
 
         /* Celular médio (480px) */
@@ -1988,6 +2064,13 @@
             .slider-dot {
                 width: 6px;
                 height: 6px;
+            }
+
+            .about-3d-wrapper {
+                height: 250px;
+            }
+            .about-left p {
+                font-size: 14px;
             }
 
             .footer-section {
@@ -2074,10 +2157,6 @@
             .card-overlay {
                 padding: 16px;
             }
-            #services-model {
-                max-width: 280px;
-                height: 240px;
-            }
             .faq-question h4 {
                 font-size: 13px;
             }
@@ -2120,6 +2199,10 @@
             .btn-pill-outline {
                 font-size: 12px;
                 padding: 8px 16px;
+            }
+
+            .about-3d-wrapper {
+                height: 220px;
             }
 
             .footer-container {
@@ -2262,46 +2345,43 @@
     </header>
 
     <!-- =========================================================
-       SERVICES SECTION
+       SERVICES SECTION (NOVO VISUAL GLASSMORPHISM)
        ========================================================= -->
     <section class="services-section">
+        <div class="services-bg-glow-1"></div>
+        <div class="services-bg-glow-2"></div>
+
         <div class="services-container container">
             <div class="services-header">
-                <h3 data-i18n="services_subtitle">O QUE FAÇO</h3>
-                <h2 data-i18n="services_title">Soluções Digitais</h2>
-                <p data-i18n="services_desc">Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.</p>
+                <div class="services-header-left">
+                    <h3 data-i18n="services_subtitle">O QUE FAÇO</h3>
+                    <h2 data-i18n="services_title">Meus Serviços</h2>
+                </div>
+                <div class="services-header-right" data-i18n="services_desc">
+                    Desenvolvo soluções digitais completas para o seu negócio. De sites institucionais a sistemas complexos, sempre com foco em performance e resultados reais.
+                </div>
             </div>
 
-            <div class="services-grid-wrapper">
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div class="service-icon-box">🌐</div>
-                        <div class="service-content">
-                            <h4 data-i18n="service_1_title">Sites que Passam Confiança</h4>
-                            <p data-i18n="service_1_desc">Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.</p>
-                            <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
-                        </div>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon-box">📊</div>
-                        <div class="service-content">
-                            <h4 data-i18n="service_2_title">Sistemas Personalizados</h4>
-                            <p data-i18n="service_2_desc">Painéis sob medida para controlar clientes, pedidos, reservas, serviços e informações importantes. Mais produtividade e dados organizados.</p>
-                            <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
-                        </div>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon-box">📅</div>
-                        <div class="service-content">
-                            <h4 data-i18n="service_3_title">Agendamentos Online</h4>
-                            <p data-i18n="service_3_desc">Uma experiência simples para o cliente escolher horário e enviar os dados. Integração automática com WhatsApp. Ideal para serviços.</p>
-                            <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
-                        </div>
-                    </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-wrapper">🌐</div>
+                    <h4 data-i18n="service_1_title">Sites que Passam Confiança</h4>
+                    <p data-i18n="service_1_desc">Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.</p>
+                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
                 </div>
 
-                <div class="services-3d-wrapper">
-                    <div id="services-model"></div>
+                <div class="service-card">
+                    <div class="service-icon-wrapper">📊</div>
+                    <h4 data-i18n="service_2_title">Sistemas Personalizados</h4>
+                    <p data-i18n="service_2_desc">Painéis sob medida para controlar clientes, pedidos, reservas, serviços e informações importantes. Mais produtividade e dados organizados.</p>
+                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">📅</div>
+                    <h4 data-i18n="service_3_title">Agendamentos Online</h4>
+                    <p data-i18n="service_3_desc">Uma experiência simples para o cliente escolher horário e enviar os dados. Integração automática com WhatsApp. Ideal para serviços.</p>
+                    <a href="#" class="service-link" data-i18n="service_link">Saiba Mais &rarr;</a>
                 </div>
             </div>
         </div>
@@ -2526,9 +2606,11 @@
     </section>
 
     <!-- =========================================================
-       ABOUT SECTION
+       ABOUT SECTION (COM O MODELO 3D GLB)
        ========================================================= -->
     <section class="about-section">
+        <div class="about-bg-glow"></div>
+
         <div class="about-container container">
             <div class="about-left">
                 <h3 data-i18n="about_subtitle">SOBRE MIM</h3>
@@ -2541,64 +2623,52 @@
                     <span data-i18n="about_tag_3">🚀 Entrega Ágil</span>
                 </div>
             </div>
-            <div class="about-right">
-                <h3 data-i18n="about_quote">"Código que resolve problemas reais"</h3>
-                <p data-i18n="about_quote_sub">Foco em resultados, design impecável e funcionalidade acima de tudo.</p>
+            
+            <div class="about-3d-wrapper">
+                <div id="about-model"></div>
             </div>
         </div>
     </section>
 
     <!-- =========================================================
-       PROCESS SECTION
+       PROCESS SECTION (VISUAL LINHA DO TEMPO)
        ========================================================= -->
     <section class="process-section">
         <div class="process-container container">
             <div class="process-header">
                 <div class="process-left">
                     <h3 data-i18n="process_subtitle">COMO EU TRABALHO</h3>
-                    <h2 data-i18n="process_title">Da sua ideia<br>ao site pronto</h2>
+                    <h2 data-i18n="process_title">Meu Processo</h2>
                 </div>
                 <div class="process-right" data-i18n="process_desc">
                     Um método simples e transparente para transformar seu projeto em realidade, sem surpresas e com total alinhamento.
                 </div>
             </div>
 
-            <div class="process-steps">
+            <div class="process-steps-wrapper">
                 <div class="step-item">
                     <div class="step-circle">💬</div>
                     <span class="step-num">01</span>
                     <h4 data-i18n="step_1_title">Conversa</h4>
-                    <p data-i18n="step_1_desc">Conversamos sobre sua ideia e seus objetivos. Entendo o que você precisa para planejar o melhor caminho.</p>
+                    <p data-i18n="step_1_desc">Conversamos sobre sua ideia e seus objetivos. Entendo o que você precisa.</p>
                 </div>
                 <div class="step-item">
                     <div class="step-circle">📝</div>
                     <span class="step-num">02</span>
                     <h4 data-i18n="step_2_title">Planejamento</h4>
-                    <p data-i18n="step_2_desc">Planejo a estrutura, os recursos e o cronograma do projeto para garantir eficiência e entregas no prazo.</p>
+                    <p data-i18n="step_2_desc">Planejo a estrutura, os recursos e o cronograma do projeto.</p>
                 </div>
                 <div class="step-item">
                     <div class="step-circle">🎨</div>
                     <span class="step-num">03</span>
                     <h4 data-i18n="step_3_title">Design</h4>
-                    <p data-i18n="step_3_desc">Desenvolvo um visual moderno, intuitivo e alinhado à sua marca, pensando sempre na melhor experiência para o usuário.</p>
+                    <p data-i18n="step_3_desc">Desenvolvo um visual moderno, intuitivo e alinhado à sua marca.</p>
                 </div>
                 <div class="step-item">
                     <div class="step-circle">⚙️</div>
                     <span class="step-num">04</span>
                     <h4 data-i18n="step_4_title">Desenvolvimento</h4>
-                    <p data-i18n="step_4_desc">Transformo o projeto em um site rápido, responsivo (celular e PC) e com todas as funcionalidades ativas.</p>
-                </div>
-                <div class="step-item">
-                    <div class="step-circle">🔍</div>
-                    <span class="step-num">05</span>
-                    <h4 data-i18n="step_5_title">Revisão</h4>
-                    <p data-i18n="step_5_desc">Você testa o resultado e faço os ajustes necessários até que esteja tudo perfeito para o lançamento.</p>
-                </div>
-                <div class="step-item">
-                    <div class="step-circle">🚀</div>
-                    <span class="step-num">06</span>
-                    <h4 data-i18n="step_6_title">Entrega</h4>
-                    <p data-i18n="step_6_desc">Seu site é publicado e fica pronto para receber clientes. E o suporte continua com você.</p>
+                    <p data-i18n="step_4_desc">Transformo o projeto em um site rápido e 100% responsivo.</p>
                 </div>
             </div>
         </div>
@@ -2793,7 +2863,7 @@
     </footer>
 
     <!-- =========================================================
-       THREE.JS - MODELO 3D GLB (SERVIÇOS)
+       THREE.JS - MODELO 3D GLB (SOBRE)
        ========================================================= -->
     <script type="importmap">
         {
@@ -2805,9 +2875,10 @@
     </script>
 
     <script type="module">
-        const servicesModelContainer = document.getElementById('services-model');
+        // AGORA O MODELO 3D ESTÁ NA SEÇÃO SOBRE
+        const aboutModelContainer = document.getElementById('about-model');
 
-        async function loadServicesModel() {
+        async function loadAboutModel() {
             const THREE = await import('three');
             const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 
@@ -2815,7 +2886,7 @@
 
             const camera = new THREE.PerspectiveCamera(
                 45,
-                servicesModelContainer.clientWidth / servicesModelContainer.clientHeight,
+                aboutModelContainer.clientWidth / aboutModelContainer.clientHeight,
                 0.1,
                 1000
             );
@@ -2828,12 +2899,12 @@
             });
 
             renderer.setSize(
-                servicesModelContainer.clientWidth,
-                servicesModelContainer.clientHeight
+                aboutModelContainer.clientWidth,
+                aboutModelContainer.clientHeight
             );
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-            servicesModelContainer.appendChild(renderer.domElement);
+            aboutModelContainer.appendChild(renderer.domElement);
 
             const ambient = new THREE.AmbientLight(0xffffff, 2);
             scene.add(ambient);
@@ -2845,9 +2916,10 @@
             const loader = new GLTFLoader();
 
             loader.load(
-                './Untitled.glb',
+                './Untitled.glb', // Seu arquivo
                 function(gltf) {
                     const model = gltf.scene;
+                    // Ajuste a escala conforme o tamanho do seu modelo
                     model.scale.set(5, 5, 5);
                     model.position.set(0, -4, 0);
                     scene.add(model);
@@ -2874,7 +2946,7 @@
                 undefined,
                 function(error) {
                     console.error('Erro ao carregar o modelo 3D:', error);
-                    servicesModelContainer.innerHTML = `
+                    aboutModelContainer.innerHTML = `
                         <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--text-muted); font-size:14px; text-align:center; padding:20px;">
                             ⚠️ Modelo 3D não encontrado.<br>
                             Coloque o arquivo <strong>Untitled.glb</strong><br>
@@ -2885,15 +2957,15 @@
             );
 
             window.addEventListener('resize', () => {
-                const width = servicesModelContainer.clientWidth;
-                const height = servicesModelContainer.clientHeight;
+                const width = aboutModelContainer.clientWidth;
+                const height = aboutModelContainer.clientHeight;
                 camera.aspect = width / height;
                 camera.updateProjectionMatrix();
                 renderer.setSize(width, height);
             });
         }
 
-        loadServicesModel();
+        loadAboutModel();
     </script>
 
     <!-- =========================================================
@@ -3025,8 +3097,8 @@
                 hero_exp: "300+",
                 hero_exp_sub: "Projetos Entregues",
                 services_subtitle: "O QUE FAÇO",
-                services_title: "Soluções Digitais",
-                services_desc: "Sites modernos, sistemas de gestão e integração com WhatsApp. Tudo para profissionalizar sua marca e vender mais.",
+                services_title: "Meus Serviços",
+                services_desc: "Desenvolvo soluções digitais completas para o seu negócio. De sites institucionais a sistemas complexos, sempre com foco em performance e resultados reais.",
                 service_1_title: "Sites que Passam Confiança",
                 service_1_desc: "Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.",
                 service_2_title: "Sistemas Personalizados",
@@ -3074,10 +3146,8 @@
                 about_tag_1: "💻 Código limpo",
                 about_tag_2: "📱 100% Responsivo",
                 about_tag_3: "🚀 Entrega Ágil",
-                about_quote: '"Código que resolve problemas reais"',
-                about_quote_sub: "Foco em resultados, design impecável e funcionalidade acima de tudo.",
                 process_subtitle: "COMO EU TRABALHO",
-                process_title: "Da sua ideia<br>ao site pronto",
+                process_title: "Meu Processo",
                 process_desc: "Um método simples e transparente para transformar seu projeto em realidade, sem surpresas e com total alinhamento.",
                 step_1_title: "Conversa",
                 step_1_desc: "Conversamos sobre sua ideia e seus objetivos. Entendo o que você precisa para planejar o melhor caminho.",
@@ -3087,10 +3157,6 @@
                 step_3_desc: "Desenvolvo um visual moderno, intuitivo e alinhado à sua marca, pensando sempre na melhor experiência para o usuário.",
                 step_4_title: "Desenvolvimento",
                 step_4_desc: "Transformo o projeto em um site rápido, responsivo (celular e PC) e com todas as funcionalidades ativas.",
-                step_5_title: "Revisão",
-                step_5_desc: "Você testa o resultado e faço os ajustes necessários até que esteja tudo perfeito para o lançamento.",
-                step_6_title: "Entrega",
-                step_6_desc: "Seu site é publicado e fica pronto para receber clientes. E o suporte continua com você.",
                 faq_subtitle: "DÚVIDAS",
                 faq_title: "Perguntas Frequentes",
                 faq_tags: "Orçamento · Prazos · Responsivo · Suporte",
@@ -3128,8 +3194,8 @@
                 hero_exp: "300+",
                 hero_exp_sub: "Proyectos Entregados",
                 services_subtitle: "LO QUE HAGO",
-                services_title: "Soluciones Digitales",
-                services_desc: "Sitios modernos, sistemas de gestión e integración con WhatsApp. Todo para profesionalizar tu marca y vender más.",
+                services_title: "Mis Servicios",
+                services_desc: "Desarrollo soluciones digitales completas para tu negocio. Desde sitios institucionales hasta sistemas complejos, siempre con enfoque en rendimiento y resultados reales.",
                 service_1_title: "Sitios que Transmiten Confianza",
                 service_1_desc: "Páginas modernas para presentar tu negocio, mostrar servicios y llevar al cliente directo al WhatsApp. Funciona perfectamente en el celular.",
                 service_2_title: "Sistemas Personalizados",
@@ -3177,10 +3243,8 @@
                 about_tag_1: "💻 Código limpio",
                 about_tag_2: "📱 100% Responsivo",
                 about_tag_3: "🚀 Entrega Ágil",
-                about_quote: '"Código que resuelve problemas reales"',
-                about_quote_sub: "Enfoque en resultados, diseño impecable y funcionalidad por encima de todo.",
                 process_subtitle: "CÓMO TRABAJO",
-                process_title: "De tu idea<br>al sitio listo",
+                process_title: "Mi Proceso",
                 process_desc: "Un método simple y transparente para transformar tu proyecto en realidad, sin sorpresas y con total alineación.",
                 step_1_title: "Conversación",
                 step_1_desc: "Conversamos sobre tu idea y tus objetivos. Entiendo lo que necesitas para planificar el mejor camino.",
@@ -3190,10 +3254,6 @@
                 step_3_desc: "Desarrollo un visual moderno, intuitivo y alineado a tu marca, pensando siempre en la mejor experiencia para el usuario.",
                 step_4_title: "Desarrollo",
                 step_4_desc: "Transformo el proyecto en un sitio rápido, responsivo (celular y PC) y con todas las funcionalidades activas.",
-                step_5_title: "Revisión",
-                step_5_desc: "Pruebas el resultado y hago los ajustes necesarios hasta que todo esté perfecto para el lanzamiento.",
-                step_6_title: "Entrega",
-                step_6_desc: "Tu sitio se publica y queda listo para recibir clientes. Y el soporte continúa contigo.",
                 faq_subtitle: "DUDAS",
                 faq_title: "Preguntas Frecuentes",
                 faq_tags: "Presupuesto · Plazos · Responsivo · Soporte",
@@ -3231,8 +3291,8 @@
                 hero_exp: "300+",
                 hero_exp_sub: "Projects Delivered",
                 services_subtitle: "WHAT I DO",
-                services_title: "Digital Solutions",
-                services_desc: "Modern websites, management systems, and WhatsApp integration. Everything to professionalize your brand and sell more.",
+                services_title: "My Services",
+                services_desc: "I develop complete digital solutions for your business. From institutional websites to complex systems, always focusing on performance and real results.",
                 service_1_title: "Trustworthy Websites",
                 service_1_desc: "Modern pages to present your business, showcase services, and take the client straight to WhatsApp. Works perfectly on mobile.",
                 service_2_title: "Custom Systems",
@@ -3280,10 +3340,8 @@
                 about_tag_1: "💻 Clean Code",
                 about_tag_2: "📱 100% Responsive",
                 about_tag_3: "🚀 Agile Delivery",
-                about_quote: '"Code that solves real problems"',
-                about_quote_sub: "Focus on results, impeccable design, and functionality above all.",
                 process_subtitle: "HOW I WORK",
-                process_title: "From your idea<br>to the ready website",
+                process_title: "My Process",
                 process_desc: "A simple and transparent method to turn your project into reality, without surprises and with full alignment.",
                 step_1_title: "Talk",
                 step_1_desc: "We talk about your idea and goals. I understand what you need to plan the best path.",
@@ -3293,10 +3351,6 @@
                 step_3_desc: "I develop a modern, intuitive look aligned with your brand, always thinking about the best user experience.",
                 step_4_title: "Development",
                 step_4_desc: "I turn the project into a fast, responsive (mobile and PC) site with all active features.",
-                step_5_title: "Review",
-                step_5_desc: "You test the result and I make the necessary adjustments until everything is perfect for launch.",
-                step_6_title: "Delivery",
-                step_6_desc: "Your site is published and ready to receive clients. And support continues with you.",
                 faq_subtitle: "QUESTIONS",
                 faq_title: "Frequently Asked Questions",
                 faq_tags: "Budget · Deadlines · Responsive · Support",
