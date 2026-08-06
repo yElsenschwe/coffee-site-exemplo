@@ -502,7 +502,7 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            margin-bottom: -45px; /* Puxa os botões para cima da imagem */
+            margin-bottom: -45px;
             z-index: 1;
         }
 
@@ -517,9 +517,22 @@
             z-index: 1;
         }
 
-        .hero-person-img {
+        /* Container das imagens com slider */
+        .hero-images-slider {
             position: relative;
             z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hero-person-img {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 420px;
             height: 460px;
             object-fit: cover;
@@ -528,6 +541,58 @@
             mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
             -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
             display: block;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+            will-change: opacity, transform;
+        }
+
+        .hero-person-img.active {
+            opacity: 1;
+        }
+
+        .hero-person-img.fade-out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.95);
+        }
+
+        .hero-person-img.fade-in {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Indicadores do slider */
+        .slider-indicators {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0.5;
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            opacity: 1;
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(243, 195, 22, 0.4);
+        }
+
+        .slider-dot:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
         }
 
         /* Botões estilo pílula, sobrepostos */
@@ -542,6 +607,7 @@
             position: relative;
             z-index: 10;
             margin-bottom: 20px;
+            margin-top: 10px;
         }
         
         [data-theme="light"] .hero-buttons {
@@ -1388,8 +1454,12 @@
         }
 
         /* =========================================================
-           RESPONSIVIDADE
+           RESPONSIVIDADE - AJUSTE DO SLIDER EM TODOS OS DISPOSITIVOS
            ========================================================= */
+
+        /* Desktop padrão - já definido acima */
+
+        /* Notebook (1024px) */
         @media (max-width: 1024px) {
             .hero {
                 grid-template-columns: 1fr 1fr;
@@ -1402,6 +1472,25 @@
                 align-items: flex-start;
                 padding-left: 0;
                 text-align: left;
+            }
+            .hero-image-wrapper {
+                max-width: 400px;
+                height: 400px;
+            }
+            .hero-circle {
+                width: 360px;
+                height: 360px;
+            }
+            .hero-person-img {
+                width: 370px;
+                height: 410px;
+            }
+            .slider-indicators {
+                bottom: -28px;
+            }
+            .slider-dot {
+                width: 9px;
+                height: 9px;
             }
             .services-grid-wrapper {
                 grid-template-columns: 1fr;
@@ -1437,6 +1526,7 @@
             }
         }
 
+        /* Tablet (860px) */
         @media (max-width: 860px) {
             .hero {
                 grid-template-columns: 1fr;
@@ -1453,23 +1543,33 @@
                 font-size: 38px;
             }
             .hero-image-wrapper {
-                max-width: 320px;
-                height: 320px;
+                max-width: 340px;
+                height: 340px;
                 margin-bottom: -30px;
             }
             .hero-circle {
-                width: 280px;
-                height: 280px;
+                width: 300px;
+                height: 300px;
             }
             .hero-person-img {
-                width: 300px;
-                height: 330px;
+                width: 310px;
+                height: 350px;
             }
             .hero-buttons {
                 margin-bottom: 0;
+                margin-top: 10px;
+            }
+            .slider-indicators {
+                bottom: -25px;
+            }
+            .slider-dot {
+                width: 8px;
+                height: 8px;
+                gap: 8px;
             }
         }
 
+        /* Tablet menor (768px) */
         @media (max-width: 768px) {
             .navbar {
                 border-radius: var(--radius-lg);
@@ -1490,6 +1590,27 @@
 
             .nav-overlay.active {
                 display: block;
+            }
+
+            .hero-image-wrapper {
+                max-width: 320px;
+                height: 320px;
+            }
+            .hero-circle {
+                width: 280px;
+                height: 280px;
+            }
+            .hero-person-img {
+                width: 290px;
+                height: 330px;
+            }
+            .slider-indicators {
+                bottom: -22px;
+            }
+            .slider-dot {
+                width: 8px;
+                height: 8px;
+                gap: 8px;
             }
 
             .services-header h2 {
@@ -1584,7 +1705,29 @@
             }
         }
 
+        /* Celular grande (640px) */
         @media (max-width: 640px) {
+            .hero-image-wrapper {
+                max-width: 300px;
+                height: 300px;
+            }
+            .hero-circle {
+                width: 260px;
+                height: 260px;
+            }
+            .hero-person-img {
+                width: 270px;
+                height: 310px;
+            }
+            .slider-indicators {
+                bottom: -20px;
+            }
+            .slider-dot {
+                width: 7px;
+                height: 7px;
+                gap: 7px;
+            }
+
             .showcase-section {
                 padding: 30px 0;
             }
@@ -1610,6 +1753,7 @@
             }
         }
 
+        /* Celular médio (480px) */
         @media (max-width: 480px) {
             .hero-title {
                 font-size: 32px;
@@ -1620,24 +1764,34 @@
                 margin-bottom: -20px;
             }
             .hero-circle {
-                width: 250px;
-                height: 250px;
+                width: 240px;
+                height: 240px;
             }
             .hero-person-img {
-                width: 270px;
-                height: 300px;
+                width: 250px;
+                height: 290px;
             }
             .hero-buttons {
                 flex-direction: column;
                 width: 100%;
                 max-width: 250px;
                 padding: 8px;
+                margin-top: 10px;
             }
             .btn-pill-primary,
             .btn-pill-outline {
                 justify-content: center;
                 width: 100%;
             }
+            .slider-indicators {
+                bottom: -18px;
+                gap: 8px;
+            }
+            .slider-dot {
+                width: 6px;
+                height: 6px;
+            }
+
             .navbar {
                 width: 98%;
                 padding: 10px 12px;
@@ -1682,6 +1836,42 @@
             .faq-question .faq-num {
                 font-size: 12px;
                 min-width: 26px;
+            }
+        }
+
+        /* Celular pequeno (380px) */
+        @media (max-width: 380px) {
+            .hero-image-wrapper {
+                max-width: 240px;
+                height: 240px;
+            }
+            .hero-circle {
+                width: 210px;
+                height: 210px;
+            }
+            .hero-person-img {
+                width: 210px;
+                height: 250px;
+            }
+            .hero-title {
+                font-size: 28px;
+            }
+            .slider-indicators {
+                bottom: -16px;
+                gap: 6px;
+            }
+            .slider-dot {
+                width: 5px;
+                height: 5px;
+            }
+            .hero-buttons {
+                max-width: 200px;
+                padding: 6px;
+            }
+            .btn-pill-primary,
+            .btn-pill-outline {
+                font-size: 12px;
+                padding: 8px 16px;
             }
         }
     </style>
@@ -1743,7 +1933,7 @@
     </div>
 
     <!-- =========================================================
-       HERO SECTION - VISUAL NOVO, TEXTO CORRIGIDO
+       HERO SECTION - COM SLIDER DE IMAGENS
        ========================================================= -->
     <header class="hero container">
         <div class="hero-left">
@@ -1759,12 +1949,27 @@
 
             <div class="hero-image-wrapper">
                 <div class="hero-circle"></div>
-                <!-- Substitua pelo seu link de imagem com fundo transparente -->
-                <img 
-                src="image.png"
-                alt="Profissional de tecnologia"
-                class="hero-person-img"
-                />
+                
+                <div class="hero-images-slider">
+                    <img 
+                        src="image-1.png"
+                        alt="Profissional de tecnologia"
+                        class="hero-person-img active"
+                        data-index="0"
+                    />
+                    <img 
+                        src="image-2.png"
+                        alt="Profissional de tecnologia"
+                        class="hero-person-img"
+                        data-index="1"
+                    />
+                </div>
+
+                <!-- Indicadores do slider -->
+                <div class="slider-indicators">
+                    <span class="slider-dot active" data-index="0"></span>
+                    <span class="slider-dot" data-index="1"></span>
+                </div>
             </div>
 
             <div class="hero-buttons">
@@ -2400,6 +2605,74 @@
        JAVASCRIPT
        ========================================================= -->
     <script>
+        // --- SLIDER DE IMAGENS DA HERO ---
+        const heroImages = document.querySelectorAll('.hero-person-img');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentIndex = 0;
+        let sliderInterval;
+
+        function showImage(index) {
+            // Remove active de todas as imagens
+            heroImages.forEach(img => {
+                img.classList.remove('active');
+                img.classList.remove('fade-in');
+            });
+
+            // Remove active de todos os dots
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            // Adiciona active na imagem e no dot
+            heroImages[index].classList.add('active');
+            heroImages[index].classList.add('fade-in');
+            dots[index].classList.add('active');
+
+            currentIndex = index;
+        }
+
+        function nextImage() {
+            const nextIndex = (currentIndex + 1) % heroImages.length;
+            
+            // Animação de saída suave
+            heroImages[currentIndex].classList.remove('active');
+            heroImages[currentIndex].classList.add('fade-out');
+            
+            setTimeout(() => {
+                heroImages[currentIndex].classList.remove('fade-out');
+            }, 1200);
+            
+            showImage(nextIndex);
+        }
+
+        function startSlider() {
+            if (sliderInterval) clearInterval(sliderInterval);
+            sliderInterval = setInterval(nextImage, 4000);
+        }
+
+        function stopSlider() {
+            if (sliderInterval) {
+                clearInterval(sliderInterval);
+                sliderInterval = null;
+            }
+        }
+
+        // Clique nos dots para trocar imagem manualmente
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopSlider();
+                showImage(index);
+                startSlider();
+            });
+        });
+
+        // Pausa o slider quando o mouse está sobre a imagem
+        const heroWrapper = document.querySelector('.hero-image-wrapper');
+        heroWrapper.addEventListener('mouseenter', stopSlider);
+        heroWrapper.addEventListener('mouseleave', startSlider);
+
+        // Inicia o slider
+        showImage(0);
+        startSlider();
+
         // --- Tema ---
         const themeToggle = document.getElementById('themeToggle');
         const themeToggleMobile = document.getElementById('themeToggleMobile');
