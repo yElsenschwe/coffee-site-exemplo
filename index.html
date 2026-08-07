@@ -115,6 +115,11 @@ ul {
     padding: 0 20px;
 }
 
+/* Letra G em amarelo em todo lugar */
+.gold-g {
+    color: var(--accent);
+}
+
 /* =========================================================
    NAVBAR - DESIGN FUTURISTA COM NEON GLOW (VERSÃO OTIMIZADA)
    ========================================================= */
@@ -1750,6 +1755,9 @@ ul {
     margin-bottom: 20px;
     line-height: 1.2;
 }
+.about-left h2 .gold-g {
+    color: var(--accent);
+}
 .about-left p {
     color: var(--text-secondary);
     line-height: 1.7;
@@ -1813,6 +1821,29 @@ ul {
     height: 100% !important;
 }
 
+/* Logo de fundo no modelo 3D */
+.about-3d-bg-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    opacity: 0.06;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}
+.about-3d-bg-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+[data-theme="light"] .about-3d-bg-logo {
+    opacity: 0.04;
+}
+
 /* =========================================================
    ABOUT - RESPONSIVIDADE
    ========================================================= */
@@ -1831,10 +1862,18 @@ ul {
     .about-left h2 {
         text-align: center;
     }
+    .about-3d-bg-logo {
+        width: 140px;
+        height: 140px;
+    }
 }
 @media (max-width: 768px) {
     .about-3d-wrapper {
         height: 300px;
+    }
+    .about-3d-bg-logo {
+        width: 120px;
+        height: 120px;
     }
 }
 @media (max-width: 640px) {
@@ -1844,6 +1883,10 @@ ul {
     .about-left h2 {
         font-size: 30px;
     }
+    .about-3d-bg-logo {
+        width: 100px;
+        height: 100px;
+    }
 }
 @media (max-width: 480px) {
     .about-3d-wrapper {
@@ -1852,10 +1895,18 @@ ul {
     .about-left p {
         font-size: 14px;
     }
+    .about-3d-bg-logo {
+        width: 80px;
+        height: 80px;
+    }
 }
 @media (max-width: 380px) {
     .about-3d-wrapper {
         height: 220px;
+    }
+    .about-3d-bg-logo {
+        width: 70px;
+        height: 70px;
     }
 }
 
@@ -2155,74 +2206,6 @@ ul {
 }
 
 /* =========================================================
-   STATS BANNER
-   ========================================================= */
-.stats-container {
-    background-color: var(--bg-tertiary);
-    border-radius: var(--radius-lg);
-    padding: 40px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 80px auto;
-    border: 1px solid var(--border);
-}
-.stat-item {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 0 30px;
-    border-right: 1px solid var(--border);
-    flex: 1;
-    justify-content: center;
-}
-.stat-item:last-child {
-    border-right: none;
-}
-.stat-icon {
-    font-size: 28px;
-    background: var(--surface-glass);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.stat-text h3 {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--accent);
-}
-.stat-text p {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-weight: 400;
-}
-
-/* =========================================================
-   STATS - RESPONSIVIDADE
-   ========================================================= */
-@media (max-width: 768px) {
-    .stats-container {
-        flex-direction: column;
-        gap: 30px;
-        padding: 40px 20px;
-    }
-    .stat-item {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 20px;
-        width: 100%;
-        justify-content: center;
-    }
-    .stat-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
-}
-
-/* =========================================================
    FOOTER / CONTATO
    ========================================================= */
 .footer-section {
@@ -2271,6 +2254,9 @@ ul {
     font-size: 22px;
     font-weight: 600;
     color: var(--text-primary);
+}
+.footer-brand .logo-text .gold-g {
+    color: var(--accent);
 }
 .footer-brand .brand-description {
     font-size: 14px;
@@ -2392,7 +2378,7 @@ ul {
     color: var(--text-muted);
     font-weight: 300;
 }
-.footer-bottom span {
+.footer-bottom .gold-g {
     color: var(--accent);
 }
 
@@ -2553,7 +2539,7 @@ ul {
             <div class="logo-wrapper">
                 <img src="logo.png" alt="PabloG.Dev Logo" class="logo-icon">
             </div>
-            <div class="logo-text">PabloG.Dev</div>
+            <div class="logo-text">Pablo<span class="gold-g">G</span>.Dev</div>
         </div>
 
         <ul class="nav-links">
@@ -2590,7 +2576,7 @@ ul {
             <div class="logo-wrapper">
                 <img src="logo.png" alt="PabloG.Dev Logo" class="logo-icon">
             </div>
-            <div class="logo-text">PabloG.Dev</div>
+            <div class="logo-text">Pablo<span class="gold-g">G</span>.Dev</div>
         </div>
         <ul class="mobile-nav-links">
             <li class="nav-item" data-i18n="nav_home">Início</li>
@@ -2662,7 +2648,7 @@ ul {
     </header>
 
     <!-- =========================================================
-       SERVICES SECTION - TÍTULO CORRIGIDO PARA PORTUGUÊS
+       SERVICES SECTION
        ========================================================= -->
     <section class="services-section">
         <div class="services-container container">
@@ -2792,7 +2778,7 @@ ul {
         <div class="about-container container">
             <div class="about-left">
                 <h3 data-i18n="about_subtitle">SOBRE MIM</h3>
-                <h2>PabloG.Dev</h2>
+                <h2>Pablo<span class="gold-g">G</span>.Dev</h2>
                 <p data-i18n="about_desc_1">Transformo ideias em soluções digitais que realmente funcionam. Cada projeto é pensado para organizar processos, integrar WhatsApp e gerar resultados concretos para seu negócio.</p>
                 <p data-i18n="about_desc_2">Trabalho com tecnologia para resolver problemas reais. Sem complicação: código limpo, entrega no prazo e suporte que não some depois do projeto.</p>
                 <div class="about-tags">
@@ -2803,6 +2789,10 @@ ul {
             </div>
             
             <div class="about-3d-wrapper">
+                <!-- Logo de fundo -->
+                <div class="about-3d-bg-logo">
+                    <img src="logo.png" alt="PabloG.Dev Logo" />
+                </div>
                 <div id="about-model"></div>
             </div>
         </div>
@@ -2953,40 +2943,6 @@ ul {
     </section>
 
     <!-- =========================================================
-       STATS BANNER
-       ========================================================= -->
-    <div class="stats-container container">
-        <div class="stat-item">
-            <div class="stat-icon">😊</div>
-            <div class="stat-text">
-                <h3>300+</h3>
-                <p data-i18n="stat_1">Clientes Satisfeitos</p>
-            </div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">💼</div>
-            <div class="stat-text">
-                <h3>900+</h3>
-                <p data-i18n="stat_2">Projetos Entregues</p>
-            </div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">🤖</div>
-            <div class="stat-text">
-                <h3>150+</h3>
-                <p data-i18n="stat_3">Robôs WhatsApp</p>
-            </div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">☕</div>
-            <div class="stat-text">
-                <h3>5000+</h3>
-                <p data-i18n="stat_4">Xícaras de Café</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
        FOOTER / CONTATO
        ========================================================= -->
     <footer class="footer-section">
@@ -2996,7 +2952,7 @@ ul {
                     <div class="logo-wrapper">
                         <img src="logo.png" alt="PabloG.Dev Logo" class="logo-icon">
                     </div>
-                    <div class="logo-text">PabloG.Dev</div>
+                    <div class="logo-text">Pablo<span class="gold-g">G</span>.Dev</div>
                 </div>
                 <p class="brand-description" data-i18n="footer_desc">
                     Transformo ideias em soluções digitais que realmente funcionam. 
@@ -3035,7 +2991,7 @@ ul {
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2024 <span>PabloG.Dev</span> — Todos os direitos reservados.</p>
+            <p>&copy; 2024 <span class="gold-g">PabloG.Dev</span> — Todos os direitos reservados.</p>
         </div>
     </footer>
 
@@ -3248,7 +3204,7 @@ ul {
             htmlElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             updateIcon(newTheme);
-            play(switchSound); // Som de troca de tema
+            play(switchSound);
         }
 
         if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
@@ -3263,7 +3219,7 @@ ul {
         const closeMenu = document.getElementById('closeMenu');
 
         function openMenu() {
-            play(clickSound); // Som ao abrir o menu
+            play(clickSound);
             if (navMobile) navMobile.classList.add('active');
             if (navOverlay) navOverlay.classList.add('active');
             if (menuToggle) menuToggle.classList.add('active');
@@ -3289,7 +3245,6 @@ ul {
             navOverlay.addEventListener('click', closeMenuFn);
         }
 
-        // Fechar menu ao clicar nos links do menu mobile
         document.querySelectorAll('.mobile-nav-links .nav-item, .mobile-nav-links .nav-btn').forEach(item => {
             item.addEventListener('click', closeMenuFn);
         });
@@ -3587,27 +3542,22 @@ ul {
         // ============================================================
         document.querySelectorAll('.btn-pill-outline, .nav-btn, .contact-link, .card-link, .btn-pill-primary, .faq-cta .btn-primary, .showcase-header a').forEach(btn => {
             btn.addEventListener('click', function(e) {
-                // Não dispara som para links de navegação que são apenas âncoras
                 const isNavLink = this.classList.contains('nav-item') || 
                                  this.closest('.nav-links') || 
                                  this.closest('.mobile-nav-links');
                 
-                // Se for link de navegação normal (Início, Serviços, Sobre), não toca som
                 if (isNavLink && !this.classList.contains('nav-btn')) {
                     return;
                 }
                 
-                // Se for o menu toggle, já tem som próprio
                 if (this.id === 'menuToggle' || this.closest('.menu-toggle')) {
                     return;
                 }
 
-                // Se for theme toggle, já tem som próprio
                 if (this.id === 'themeToggle' || this.id === 'themeToggleMobile') {
                     return;
                 }
 
-                // Toca o som de confirmação para ações de contato/importantes
                 play(confirmSound);
             });
         });
@@ -3620,6 +3570,7 @@ ul {
         console.log('🌙 Tema atual:', currentTheme);
         console.log('🌍 Idioma atual:', savedLang);
         console.log('🔊 Sons: click, switch, confirm carregados!');
+        console.log('✨ Letra G em amarelo em todos os lugares!');
     </script>
 
 </body>
