@@ -3148,6 +3148,22 @@ ul {
        ========================================================= -->
     <script>
         // ============================================================
+        // ÁUDIO - Efeitos sonoros
+        // ============================================================
+        const clickSound = new Audio("click.mp3");
+        const switchSound = new Audio("switch.mp3");
+        const confirmSound = new Audio("confirm.mp3");
+
+        clickSound.volume = 0.15;
+        switchSound.volume = 0.15;
+        confirmSound.volume = 0.18;
+
+        function play(sound) {
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+        }
+
+        // ============================================================
         // 1. SLIDER DE IMAGENS DA HERO
         // ============================================================
         const heroImages = document.querySelectorAll('.hero-person-img');
@@ -3209,7 +3225,7 @@ ul {
         }
 
         // ============================================================
-        // 2. TEMA (DARK/LIGHT)
+        // 2. TEMA (DARK/LIGHT) - com som switchSound
         // ============================================================
         const themeToggle = document.getElementById('themeToggle');
         const themeToggleMobile = document.getElementById('themeToggleMobile');
@@ -3232,13 +3248,14 @@ ul {
             htmlElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             updateIcon(newTheme);
+            play(switchSound); // Som de troca de tema
         }
 
         if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
         if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
 
         // ============================================================
-        // 3. MENU MOBILE
+        // 3. MENU MOBILE - com som clickSound
         // ============================================================
         const menuToggle = document.getElementById('menuToggle');
         const navOverlay = document.getElementById('navOverlay');
@@ -3246,6 +3263,7 @@ ul {
         const closeMenu = document.getElementById('closeMenu');
 
         function openMenu() {
+            play(clickSound); // Som ao abrir o menu
             if (navMobile) navMobile.classList.add('active');
             if (navOverlay) navOverlay.classList.add('active');
             if (menuToggle) menuToggle.classList.add('active');
@@ -3565,12 +3583,43 @@ ul {
         }
 
         // ============================================================
-        // 6. LOG
+        // 6. BOTÕES CONTATO / AÇÕES - com som confirmSound
+        // ============================================================
+        document.querySelectorAll('.btn-pill-outline, .nav-btn, .contact-link, .card-link, .btn-pill-primary, .faq-cta .btn-primary, .showcase-header a').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Não dispara som para links de navegação que são apenas âncoras
+                const isNavLink = this.classList.contains('nav-item') || 
+                                 this.closest('.nav-links') || 
+                                 this.closest('.mobile-nav-links');
+                
+                // Se for link de navegação normal (Início, Serviços, Sobre), não toca som
+                if (isNavLink && !this.classList.contains('nav-btn')) {
+                    return;
+                }
+                
+                // Se for o menu toggle, já tem som próprio
+                if (this.id === 'menuToggle' || this.closest('.menu-toggle')) {
+                    return;
+                }
+
+                // Se for theme toggle, já tem som próprio
+                if (this.id === 'themeToggle' || this.id === 'themeToggleMobile') {
+                    return;
+                }
+
+                // Toca o som de confirmação para ações de contato/importantes
+                play(confirmSound);
+            });
+        });
+
+        // ============================================================
+        // 7. LOG
         // ============================================================
         console.log('🚀 PabloG.Dev - Site carregado com sucesso!');
         console.log('📱 Menu mobile funcionando com i18n integrado');
         console.log('🌙 Tema atual:', currentTheme);
         console.log('🌍 Idioma atual:', savedLang);
+        console.log('🔊 Sons: click, switch, confirm carregados!');
     </script>
 
 </body>
