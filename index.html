@@ -306,11 +306,6 @@ ul {
     pointer-events: none;
 }
 
-.nav-links .nav-item:hover::after {
-    opacity: 0.2;
-    filter: blur(3px);
-}
-
 /* Botão Contato - mais compacto */
 .nav-btn {
     background: transparent;
@@ -1348,7 +1343,7 @@ ul {
 }
 
 /* =========================================================
-   SERVICES SECTION
+   SERVICES SECTION - VISUAL ORIGINAL, SÓ AJUSTADO
    ========================================================= */
 .services-section {
     background-color: var(--bg-primary);
@@ -1360,24 +1355,96 @@ ul {
     z-index: 1;
     text-align: center;
 }
-.services-subtitle {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
+
+/* =========================================================
+   SERVICES SECTION - TÍTULO CLEAN
+   ========================================================= */
+
+/* Container do título */
+.services-title-wrap {
+    position: relative;
+    display: inline-block;
 }
+
+/* Título principal - duas linhas */
 .services-title {
-    font-size: 36px;
-    font-weight: 600;
-    margin-bottom: 40px;
+    font-size: 0;
+    color: var(--text-primary);
+    position: relative;
+    z-index: 2;
+    text-align: center;
 }
+
+/* Linha 1 - "MEUS" pequeno */
+.services-title .linha1 {
+    display: block;
+    font-size: clamp(12px, 1.2vw, 16px);
+    font-weight: 300;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    margin-bottom: 6px;
+}
+
+/* Linha 2 - "SERVIÇOS" grande */
+.services-title .linha2 {
+    display: block;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1;
+}
+
+/* Letra S em dourado */
+.services-title .linha2 .s {
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* Traço fino separador */
+.services-title .traco {
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+    margin: 8px auto 0;
+    opacity: 0.2;
+}
+
+/* RESPONSIVO - TÍTULO */
+@media (max-width: 768px) {
+    .services-title .linha1 {
+        letter-spacing: 0.3em;
+        margin-bottom: 4px;
+    }
+    
+    .services-title .linha2 {
+        letter-spacing: 0.05em;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-title .linha1 {
+        letter-spacing: 0.2em;
+        font-size: 10px;
+    }
+    
+    .services-title .traco {
+        width: 20px;
+    }
+}
+
+/* =========================================================
+   SERVICES GRID
+   ========================================================= */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
+
 .service-card {
     background: transparent;
     display: flex;
@@ -1387,15 +1454,14 @@ ul {
     transition: transform var(--transition);
     padding: 0 10px;
 }
+
 .service-card:hover {
     transform: translateY(-6px);
 }
+
+/* Wrapper da imagem */
 .service-image-wrapper {
     width: 100%;
-    aspect-ratio: 1 / 1;
-    background: var(--surface);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
     overflow: hidden;
     margin-bottom: 20px;
     transition: border-color var(--transition), box-shadow var(--transition);
@@ -1404,22 +1470,29 @@ ul {
     justify-content: center;
     position: relative;
 }
+
 .service-card:hover .service-image-wrapper {
     border-color: var(--border-accent);
     box-shadow: var(--shadow-md);
 }
+
+/* IMAGEM - SEM CORTE, SEM ZOOM */
 .service-image-wrapper img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    border-radius: var(--radius-md);
+    object-fit: contain;
     display: block;
+    padding: 10px;
 }
+
 .service-card h4 {
     font-size: 18px;
     font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 8px;
 }
+
 .service-card p {
     font-size: 14px;
     color: var(--text-muted);
@@ -1429,23 +1502,145 @@ ul {
 }
 
 /* =========================================================
-   SERVICES - RESPONSIVIDADE
+   SERVICES - RESPONSIVIDADE COMPLETA
    ========================================================= */
+
+/* Tablet médio - 3 colunas ainda, mas ajusta padding */
 @media (max-width: 1024px) {
     .services-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 20px;
     }
+    
+    .service-image-wrapper img {
+        padding: 8px;
+        border-radius: calc(var(--radius-md) - 2px);
+    }
 }
+
+/* Tablet menor - VIRA 2 COLUNAS */
+@media (max-width: 900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .service-image-wrapper {
+        aspect-ratio: 4 / 3;
+    }
+    
+    .service-image-wrapper img {
+        padding: 8px;
+        border-radius: calc(var(--radius-md) - 2px);
+    }
+}
+
+/* Mobile grande - VIRA 1 COLUNA */
 @media (max-width: 768px) {
+    .services-section {
+        padding: 50px 16px 80px;
+    }
+    
     .services-grid {
         grid-template-columns: 1fr;
         gap: 40px;
-        max-width: 500px;
+        max-width: 450px;
         margin: 0 auto;
     }
+    
     .service-image-wrapper {
         aspect-ratio: 4 / 3;
+        max-width: 100%;
+    }
+    
+    .service-image-wrapper img {
+        padding: 6px;
+        border-radius: calc(var(--radius-md) - 3px);
+    }
+    
+    .service-card h4 {
+        font-size: 17px;
+    }
+    
+    .service-card p {
+        max-width: 100%;
+        font-size: 14px;
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px) {
+    .services-section {
+        padding: 40px 12px 60px;
+    }
+    
+    .services-title .linha2 {
+        font-size: 28px;
+    }
+    
+    .services-grid {
+        gap: 35px;
+        max-width: 100%;
+    }
+    
+    .service-image-wrapper {
+        aspect-ratio: 3 / 2;
+        max-width: 100%;
+    }
+    
+    .service-image-wrapper img {
+        padding: 5px;
+        border-radius: calc(var(--radius-md) - 4px);
+    }
+    
+    .service-card {
+        padding: 0 5px;
+    }
+    
+    .service-card h4 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+    
+    .service-card p {
+        font-size: 13px;
+        line-height: 1.5;
+        max-width: 100%;
+    }
+}
+
+/* Mobile muito pequeno */
+@media (max-width: 360px) {
+    .services-section {
+        padding: 30px 8px 50px;
+    }
+    
+    .services-title .linha2 {
+        font-size: 24px;
+    }
+    
+    .services-title .linha1 {
+        font-size: 9px;
+        letter-spacing: 0.15em;
+    }
+    
+    .service-image-wrapper {
+        aspect-ratio: 1 / 1;
+    }
+    
+    .service-image-wrapper img {
+        padding: 4px;
+        border-radius: calc(var(--radius-md) - 5px);
+    }
+    
+    .service-card h4 {
+        font-size: 15px;
+    }
+    
+    .service-card p {
+        font-size: 12px;
     }
 }
 
@@ -2648,12 +2843,18 @@ ul {
     </header>
 
     <!-- =========================================================
-       SERVICES SECTION
+       SERVICES SECTION - VISUAL ORIGINAL, SÓ AJUSTADO
        ========================================================= -->
     <section class="services-section">
         <div class="services-container container">
-            <div class="services-subtitle" data-i18n="services_subtitle">SERVIÇOS</div>
-            <h2 class="services-title" data-i18n="services_title">Meus Serviços</h2>
+            <!-- APENAS "Meus Serviços" - SEM O "SERVIÇOS" EM CIMA -->
+          <div class="services-title-wrap">
+    <h2 class="services-title">
+        <span class="linha1">MEUS</span>
+        <span class="linha2"><span class="s">S</span>ERVIÇOS</span>
+        <span class="traco"></span>
+    </h2>
+</div>
 
             <div class="services-grid">
                 
@@ -3266,7 +3467,6 @@ ul {
                 hero_btn_hire: "Falar comigo",
                 hero_exp: "300+",
                 hero_exp_sub: "Projetos Entregues",
-                services_subtitle: "SERVIÇOS",
                 services_title: "Meus Serviços",
                 service_1_title: "Sites que Passam Confiança",
                 service_1_desc: "Páginas modernas para apresentar seu negócio, mostrar serviços e levar o cliente direto para o WhatsApp. Funciona perfeitamente no celular.",
@@ -3343,7 +3543,6 @@ ul {
                 hero_btn_hire: "Habla conmigo",
                 hero_exp: "300+",
                 hero_exp_sub: "Proyectos Entregados",
-                services_subtitle: "SERVICIOS",
                 services_title: "Mis Servicios",
                 service_1_title: "Sitios que Transmiten Confianza",
                 service_1_desc: "Páginas modernas para presentar tu negocio, mostrar servicios y llevar al cliente directo al WhatsApp. Funciona perfectamente en el celular.",
@@ -3420,7 +3619,6 @@ ul {
                 hero_btn_hire: "Talk to me",
                 hero_exp: "300+",
                 hero_exp_sub: "Projects Delivered",
-                services_subtitle: "SERVICES",
                 services_title: "My Services",
                 service_1_title: "Trustworthy Websites",
                 service_1_desc: "Modern pages to present your business, showcase services, and take the client straight to WhatsApp. Works perfectly on mobile.",
